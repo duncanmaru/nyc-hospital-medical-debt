@@ -1,0 +1,37 @@
+Hospital,H+H: uninsured,H+H: insured copays,Other safety net: uninsured,Other safety net: insured copays,Not safety net: uninsured,Not safety net: insured copays
+Queens Hospital (NYC H+H),20.3,0.5,,,,
+Metropolitan (NYC H+H),18.4,0.1,,,,
+Elmhurst (NYC H+H),17.9,0.1,,,,
+Bellevue (NYC H+H),12.5,0.1,,,,
+Woodhull (NYC H+H),12.2,0.0,,,,
+South Brooklyn Health (NYC H+H),11.7,0.1,,,,
+Lincoln (NYC H+H),11.1,0.1,,,,
+Harlem (NYC H+H),8.6,0.0,,,,
+Kings County (NYC H+H),8.4,0.1,,,,
+Jacobi (NYC H+H),7.7,0.1,,,,
+SBH Health System,,,4.0,0.0,,
+Flushing,,,2.5,0.0,,
+Mount Sinai West and Morningside,,,,,0.9,1.5
+NY Eye and Ear (Mount Sinai),,,2.1,0.3,,
+Jamaica,,,2.4,0.0,,
+Brookdale (One Brooklyn Health),,,2.1,0.2,,
+Mount Sinai Beth Israel,,,1.0,0.7,,
+Richmond University,,,1.4,0.2,,
+Gracie Square,,,,,1.5,0.0
+BronxCare,,,1.3,0.1,,
+Maimonides,,,1.0,0.4,,
+Mount Sinai Hospital,,,,,1.0,0.3
+NYU Langone,,,,,0.8,0.5
+NewYork-Presbyterian,,,,,0.4,0.7
+NewYork-Presbyterian Queens,,,0.3,0.8,,
+Lenox Hill (Northwell),,,,,0.7,0.4
+Wyckoff Heights,,,0.4,0.5,,
+Long Island Jewish (Northwell),,,,,0.5,0.4
+Montefiore,,,0.6,0.2,,
+Brooklyn Hospital Center,,,0.8,0.0,,
+Staten Island University (Northwell),,,,,0.4,0.3
+St. John's Episcopal,,,0.6,0.0,,
+Hospital for Special Surgery,,,,,0.2,0.4
+SUNY Downstate,,,0.1,0.2,,
+Memorial Sloan Kettering,,,,,0.0,0.3
+Maimonides Midwood,,,0.0,0.0,,

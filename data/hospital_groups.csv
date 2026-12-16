@@ -1,0 +1,41 @@
+opcert,hospital,group,specialty,note
+7002001,Bellevue (NYC H+H),NYC Health + Hospitals,False,
+7000001,BronxCare,Other safety net,False,
+7001002,Brookdale (One Brooklyn Health),Other safety net,False,
+7001003,Brooklyn Hospital Center,Other safety net,False,
+7000011,Calvary,Not safety net,True,
+7003000,Elmhurst (NYC H+H),NYC Health + Hospitals,False,
+7003001,Flushing,Other safety net,False,
+7002043,Gracie Square,Not safety net,True,not on the list
+7002009,Harlem (NYC H+H),NYC Health + Hospitals,False,
+7002050,Henry J. Carter (NYC H+H),NYC Health + Hospitals,True,
+7002012,Hospital for Special Surgery,Not safety net,True,
+7000002,Jacobi (NYC H+H),NYC Health + Hospitals,False,
+7003003,Jamaica,Other safety net,False,
+7001016,Kings County (NYC H+H),NYC Health + Hospitals,False,
+7002017,Lenox Hill (Northwell),Not safety net,False,
+7000008,Lincoln (NYC H+H),NYC Health + Hospitals,False,
+7003004,Long Island Jewish (Northwell),Not safety net,False,includes LIJ Forest Hills (safety net)
+7001020,Maimonides,Other safety net,False,
+7001008,Maimonides Midwood,Other safety net,False,
+7002020,Memorial Sloan Kettering,Not safety net,True,
+7002021,Metropolitan (NYC H+H),NYC Health + Hospitals,False,
+7000006,Montefiore,Other safety net,False,
+7002002,Mount Sinai Beth Israel,Other safety net,False,
+7001041,Mount Sinai Brooklyn,Other safety net,False,
+7002024,Mount Sinai Hospital,Not safety net,False,includes Mount Sinai Queens (safety net)
+7002032,Mount Sinai West and Morningside,Not safety net,False,includes Mount Sinai Morningside (safety net)
+7002026,NY Eye and Ear (Mount Sinai),Other safety net,True,
+7002053,NYU Langone,Not safety net,False,includes NYU Langone Brooklyn (safety net)
+7002054,NewYork-Presbyterian,Not safety net,False,includes NYP Allen (safety net)
+7003010,NewYork-Presbyterian Queens,Other safety net,False,
+7003007,Queens Hospital (NYC H+H),NYC Health + Hospitals,False,
+7004010,Richmond University,Other safety net,False,
+7002031,Rockefeller University Hospital,Not safety net,True,not on the list
+7000014,SBH Health System,Other safety net,False,
+7001037,SUNY Downstate,Other safety net,False,
+7001009,South Brooklyn Health (NYC H+H),NYC Health + Hospitals,False,
+7001024,St. John's Episcopal,Other safety net,False,
+7004003,Staten Island University (Northwell),Not safety net,False,
+7001045,Woodhull (NYC H+H),NYC Health + Hospitals,False,
+7001035,Wyckoff Heights,Other safety net,False,

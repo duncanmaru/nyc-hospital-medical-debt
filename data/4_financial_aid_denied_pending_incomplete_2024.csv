@@ -1,0 +1,38 @@
+opcert,hospital,group,not_approved_pct,denied_pct,pending_pct,incomplete_pct,not_broken_out_pct,applications,approved,denied,pending,incomplete
+7001041,Mount Sinai Brooklyn,Other safety net,98.8,0.0,61.02,37.8,0.0,2804,33,,1711,1060
+7002032,Mount Sinai West and Morningside,Not safety net,96.0,0.0,47.47,48.52,0.0,26299,1053,,12485,12761
+7002002,Mount Sinai Beth Israel,Other safety net,88.9,0.0,42.08,46.85,0.0,12031,1331,,5063,5637
+7002020,Memorial Sloan Kettering,Not safety net,58.0,1.26,15.75,40.97,0.0,3798,1596,48,598,1556
+7001045,Woodhull (NYC H+H),NYC Health + Hospitals,56.1,4.11,2.04,50.0,0.0,16896,7409,694,345,8448
+7004003,Staten Island University (Northwell),Not safety net,50.0,39.3,0.54,10.16,0.0,2412,1206,948,13,245
+7000011,Calvary,Not safety net,45.1,15.93,10.62,18.58,0.0,113,62,18,12,21
+7001035,Wyckoff Heights,Other safety net,34.3,3.0,1.5,29.83,0.0,466,306,14,7,139
+7000001,BronxCare,Other safety net,33.7,0.0,33.65,0.0,0.0,11361,7538,,3823,
+7003004,Long Island Jewish (Northwell),Not safety net,26.8,1.48,25.3,0.0,0.0,4716,3453,70,1193,
+7002017,Lenox Hill (Northwell),Not safety net,22.9,1.99,20.89,0.0,0.0,1460,1126,29,305,
+7002024,Mount Sinai Hospital,Not safety net,21.1,2.49,3.54,15.06,0.0,2005,1582,50,71,302
+7001009,South Brooklyn Health (NYC H+H),NYC Health + Hospitals,20.0,19.88,0.12,0.0,0.0,12865,10291,2558,16,
+7001003,Brooklyn Hospital Center,Other safety net,17.9,0.1,0.79,16.98,0.0,1013,832,1,8,172
+7002054,NewYork-Presbyterian,Not safety net,14.3,14.28,0.0,0.0,0.0,61063,52345,8718,,
+7003010,NewYork-Presbyterian Queens,Other safety net,13.6,13.55,0.0,0.0,0.0,11230,9708,1522,,
+7000008,Lincoln (NYC H+H),NYC Health + Hospitals,9.9,8.96,0.94,0.0,0.0,12521,11281,1122,118,
+7003007,Queens Hospital (NYC H+H),NYC Health + Hospitals,9.5,7.85,1.61,0.0,0.0,14119,12784,1108,227,
+7001008,Maimonides Midwood,Other safety net,9.4,9.38,0.0,0.0,0.0,64,58,6,,
+7002012,Hospital for Special Surgery,Not safety net,6.1,4.95,1.13,0.0,0.0,2748,2581,136,31,
+7002026,NY Eye and Ear (Mount Sinai),Other safety net,4.8,0.39,2.33,2.13,0.0,516,491,2,12,11
+7001002,Brookdale (One Brooklyn Health),Other safety net,4.1,0.0,0.03,4.08,0.0,26191,25115,,7,1069
+7002001,Bellevue (NYC H+H),NYC Health + Hospitals,4.0,3.52,0.44,0.0,0.0,13056,12539,459,58,
+7001016,Kings County (NYC H+H),NYC Health + Hospitals,3.9,3.78,0.16,0.0,0.0,6858,6588,259,11,
+7002053,NYU Langone,Not safety net,3.4,0.99,1.06,1.33,0.0,279192,269735,2776,2957,3724
+7000002,Jacobi (NYC H+H),NYC Health + Hospitals,3.1,3.0,0.14,0.0,0.0,11057,10709,332,16,
+7003000,Elmhurst (NYC H+H),NYC Health + Hospitals,1.9,1.61,0.34,0.0,0.0,17505,17164,281,60,
+7000006,Montefiore,Other safety net,0.1,0.0,0.02,0.09,0.0,176125,175929,1,42,153
+7002021,Metropolitan (NYC H+H),NYC Health + Hospitals,0.0,0.0,0.0,0.0,0.0,135446,135446,,,
+7001020,Maimonides,Other safety net,0.0,0.01,0.0,0.0,0.0,50861,50857,4,,
+7003003,Jamaica,Other safety net,0.0,0.0,0.0,0.0,0.0,30803,30803,,,
+7003001,Flushing,Other safety net,0.0,0.0,0.0,0.0,0.0,14070,14070,,,
+7004010,Richmond University,Other safety net,0.0,0.0,0.0,0.0,0.0,9523,9523,,,
+7001024,St. John's Episcopal,Other safety net,0.0,0.0,0.0,0.0,0.0,3157,3157,,,
+7000014,SBH Health System,Other safety net,0.0,0.0,0.0,0.0,0.0,917,917,,,
+7001037,SUNY Downstate,Other safety net,0.0,0.0,0.0,0.0,0.0,72,72,,,
+7002050,Henry J. Carter (NYC H+H),NYC Health + Hospitals,0.0,0.0,0.0,0.0,0.0,5,5,,,
