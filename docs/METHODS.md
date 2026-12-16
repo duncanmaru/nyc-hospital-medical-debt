@@ -2,7 +2,7 @@
 
 How each of the four measures is defined, which hospitals are in it, and what to keep in mind
 when reading it. Code references point to `build/build3.py`. For a short, plain-language version
-with each measure's strengths, limits and better data, see the [Notes tab](https://duncanmaru.github.io/nyc-hospital-medical-debt/notes.html).
+with each measure's strengths, limits and better data, see the [Notes tab](https://nychealthsystems.github.io/nyc-hospital-medical-debt/notes.html).
 
 ## Hospitals and groups
 

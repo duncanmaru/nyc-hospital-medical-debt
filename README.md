@@ -4,8 +4,8 @@
 > dashboard. The 2024 cost report figures are as filed by hospitals and have not yet been
 > audited by the NYS Department of Health. Numbers and wording will change.
 
-**Live pages:** [Charts](https://duncanmaru.github.io/nyc-hospital-medical-debt/charts.html) · [Notes](https://duncanmaru.github.io/nyc-hospital-medical-debt/notes.html) (data sources, strengths,
-limits and better data for each question) · [Printable version](https://duncanmaru.github.io/nyc-hospital-medical-debt/)
+**Live pages:** [Charts](https://nychealthsystems.github.io/nyc-hospital-medical-debt/charts.html) · [Notes](https://nychealthsystems.github.io/nyc-hospital-medical-debt/notes.html) (data sources, strengths,
+limits and better data for each question) · [Printable version](https://nychealthsystems.github.io/nyc-hospital-medical-debt/)
 
 **Why now:** Over 750,000 New Yorkers, about 1 in 8 adults, carry medical debt (NYC Health Department). Under H.R. 1,
 nearly 1 million New Yorkers are expected to lose Medicaid or Essential Plan coverage (NYS Comptroller,
@@ -56,7 +56,7 @@ docs/
 ## Datawrapper charts
 
 Four charts, one per question, built in Datawrapper from the files in `datawrapper/`. All four are
-published, and [`charts.html`](https://duncanmaru.github.io/nyc-hospital-medical-debt/charts.html) embeds them on one page, served by GitHub Pages. Each page of `index.html` also links to its interactive chart.
+published, and [`charts.html`](https://nychealthsystems.github.io/nyc-hospital-medical-debt/charts.html) embeds them on one page, served by GitHub Pages. Each page of `index.html` also links to its interactive chart.
 See [`datawrapper/CHARTS.md`](datawrapper/CHARTS.md) for every
 setting, so the charts can be rebuilt or restyled the same way.
 
@@ -93,4 +93,4 @@ Cost Reports and SPARCS) and update those three files.
 - Audited 2024 figures, and proof that hospitals fill in the cost report the same way.
 
 See [`docs/METHODS.md`](docs/METHODS.md) for the caveats on each question, and the
-[Notes tab](https://duncanmaru.github.io/nyc-hospital-medical-debt/notes.html) for new or better data that could fill these gaps.
+[Notes tab](https://nychealthsystems.github.io/nyc-hospital-medical-debt/notes.html) for new or better data that could fill these gaps.
