@@ -33,103 +33,51 @@ footer a{color:var(--accent)}
 <header class="band"><span>NYC Hospital Accountability Dashboard</span><nav><a class="tab" href="charts.html">Charts</a><a class="tab on" href="methods.html" aria-current="page">Methods</a><span class="sep"></span>Questions <a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a></nav></header>
 <main>
 <div class="intro"><h1>Methods</h1>
-<p>For each question: how it is measured, what it does well, where it falls short, and new or better data that could improve it. Benchmarks are proposed for discussion.</p></div>
+<p>What each chart measures, what it does well, what it misses, and what data would make it better.</p></div>
 
 <section id="m1"><h2>1. Serving their share of Medicaid and uninsured patients?</h2>
-<p class="what">Each hospital's share of the city's Medicaid and uninsured inpatient stays, divided by its share of the city's beds. A score of 1.0 is a fair share.</p>
-<p class="facts"><b>Data:</b> SPARCS 2024 inpatient discharges; beds from the 2024 cost report. <b>Hospitals:</b> 32 general hospitals.</p>
+<p class="what">A hospital's share of the city's Medicaid and uninsured patient stays, compared with its share of the city's hospital beds. 1.0 is a fair share.</p>
+<p class="facts"><b>Data:</b> New York State records of every hospital stay, 2024. <b>Hospitals:</b> 32. <b>Benchmark:</b> 1.0.</p>
 <div class="grid">
-<div class="col s"><h3>Strengths</h3><ul>
-<li>SPARCS covers every inpatient stay at every NYC hospital, whatever the payer.</li>
-<li>Dividing by beds compares hospitals of different sizes fairly.</li>
-<li>Uses a published, peer-reviewed method (Maru et al., <i>Health Affairs Scholar</i>, 2025).</li>
-<li>Easy to read: above 1.0 does more than its share, below 1.0 does less.</li></ul></div>
-<div class="col l"><h3>Limitations</h3><ul>
-<li>Inpatient stays only. Emergency and outpatient visits, where many uninsured patients get care, are left out.</li>
-<li>Counts only the primary payer, and "self-pay" stands in for uninsured.</li>
-<li>Hospitals with several campuses on one license are scored as one.</li>
-<li>Specialty hospitals are left out, and Mount Sinai Brooklyn has no SPARCS records of its own.</li></ul></div>
-<div class="col o"><h3>Opportunities</h3><ul>
-<li>Add emergency and outpatient visits from SPARCS's outpatient files.</li>
-<li>Score each campus separately, if the state reports by campus.</li>
-<li>Compare with need, such as the Medicaid and uninsured share of each hospital's neighborhoods.</li>
-<li>Track it each year to show change.</li></ul></div>
+<div class="col s"><h3>Strengths</h3><ul><li>Counts every hospital stay in the city.</li><li>Fair to big and small hospitals.</li></ul></div>
+<div class="col l"><h3>Limitations</h3><ul><li>Counts overnight stays only, not ER or clinic visits.</li><li>Hospitals with several sites are counted as one.</li></ul></div>
+<div class="col o"><h3>Better data</h3><ul><li>Add ER and clinic visits from the same state records.</li><li>Report each hospital site separately.</li></ul></div>
 </div></section>
 
 <section id="m2"><h2>2. Giving free care to patients who can't pay?</h2>
-<p class="what">The cost of free and discounted care as a percent of the hospital's operating spending, split between uninsured patients and insured patients' deductibles and copays.</p>
-<p class="facts"><b>Data:</b> NY Institutional Cost Report 2024 as filed (Exhibit 49). <b>Hospitals:</b> 36 that reported it. <b>Benchmark:</b> 5% or more.</p>
+<p class="what">What the hospital spent on free and discounted care, as a percent of its total spending.</p>
+<p class="facts"><b>Data:</b> Hospital reports to New York State, 2024. <b>Hospitals:</b> 36. <b>Benchmark:</b> 5%.</p>
 <div class="grid">
-<div class="col s"><h3>Strengths</h3><ul>
-<li>Comes from a filing every hospital must make to the state.</li>
-<li>Valued at cost, not at inflated list prices.</li>
-<li>Shows help for insured patients with large bills, not only the uninsured.</li>
-<li>A percent of spending compares large and small hospitals.</li></ul></div>
-<div class="col l"><h3>Limitations</h3><ul>
-<li>2024 figures are as filed and not yet audited by NYS DOH.</li>
-<li>Health systems file one report for all campuses on a license.</li>
-<li>A low number can reflect fewer low-income patients, not only less generosity.</li>
-<li>Says nothing about how many people were helped or what they still owed.</li></ul></div>
-<div class="col o"><h3>Opportunities</h3><ul>
-<li>Switch to audited figures when the state releases them.</li>
-<li>Ask hospitals to report how many patients were helped and at what income levels.</li>
-<li>Cross-check nonprofits against their IRS Form 990 Schedule H.</li>
-<li>Set the benchmark against need in each hospital's community.</li></ul></div>
+<div class="col s"><h3>Strengths</h3><ul><li>Every hospital has to report it.</li><li>Counted at cost, not at billed prices.</li></ul></div>
+<div class="col l"><h3>Limitations</h3><ul><li>The state has not checked the 2024 numbers yet.</li><li>Does not say how many patients were helped.</li></ul></div>
+<div class="col o"><h3>Better data</h3><ul><li>Use the state's checked numbers when they come out.</li><li>Ask hospitals how many patients they helped.</li></ul></div>
 </div></section>
 
 <section id="m3"><h2>3. Denying or stalling financial assistance?</h2>
-<p class="what">The share of financial assistance applications that were denied, still pending or left incomplete at year end.</p>
-<p class="facts"><b>Data:</b> NY Institutional Cost Report 2024 as filed (Exhibit 50). <b>Hospitals:</b> 21 shown. NYC Health + Hospitals and hospitals that reported nothing denied, pending or incomplete are not shown. <b>Benchmark:</b> 50% or fewer.</p>
+<p class="what">Of patients who applied for help with their bill, the percent denied, still waiting or told their application was incomplete.</p>
+<p class="facts"><b>Data:</b> Hospital reports to New York State, 2024. <b>Hospitals:</b> 21. H+H and hospitals with no data are left out. <b>Benchmark:</b> 50% or fewer.</p>
 <div class="grid">
-<div class="col s"><h3>Strengths</h3><ul>
-<li>The only routine public source on what happens to patients' applications.</li>
-<li>Captures stalling (pending and incomplete), not only denials.</li>
-<li>Application counts show how many patients each hospital reaches.</li></ul></div>
-<div class="col l"><h3>Limitations</h3><ul>
-<li>Self-reported and unaudited, and hospitals fill in the form differently. Nine report every application approved, often with blank lines.</li>
-<li>Misses patients who were never told about aid or never applied.</li>
-<li>A year-end snapshot, so late-year applications look pending.</li>
-<li>Small counts swing widely.</li></ul></div>
-<div class="col o"><h3>Opportunities</h3><ul>
-<li>Ask hospitals to report reasons for denial and time to a decision.</li>
-<li>Count patients screened for aid, not only those who applied.</li>
-<li>A single statewide application form would make hospitals comparable.</li>
-<li>Link to collections and lawsuits to see what happens after a denial.</li></ul></div>
+<div class="col s"><h3>Strengths</h3><ul><li>The only public count of what happens to applications.</li><li>Counts stalled applications, not just denials.</li></ul></div>
+<div class="col l"><h3>Limitations</h3><ul><li>Hospitals fill in the form differently. Nine say they approved every application.</li><li>Misses patients who never heard about the help or never applied.</li></ul></div>
+<div class="col o"><h3>Better data</h3><ul><li>Ask hospitals why they denied and how long a decision took.</li><li>One state application form for every hospital.</li></ul></div>
 </div></section>
 
 <section id="m4"><h2>4. Providing their fair share of care?</h2>
-<p class="what">Spending on care and services for the community minus the value of the hospital's tax exemption, in dollars. Below zero means less care than its fair share.</p>
-<p class="facts"><b>Data:</b> Lown Institute (November 2022), 2019 data, reproduced as published. <b>Hospitals:</b> 21 private nonprofits. H+H is public and not scored. <b>Benchmark:</b> $0 or more.</p>
+<p class="what">What a nonprofit hospital spent on its community, minus what it saved by not paying taxes. Below $0 means less than its fair share.</p>
+<p class="facts"><b>Data:</b> Lown Institute, 2019. <b>Hospitals:</b> 21 nonprofits. H+H is public and not scored. <b>Benchmark:</b> $0.</p>
 <div class="grid">
-<div class="col s"><h3>Strengths</h3><ul>
-<li>Weighs what a hospital gives against the public subsidy it receives.</li>
-<li>An independent, published method used nationally.</li>
-<li>Dollars are easy to grasp.</li></ul></div>
-<div class="col l"><h3>Limitations</h3><ul>
-<li>2019 data, and not recalculated here.</li>
-<li>The value of the tax exemption is Lown's estimate.</li>
-<li>Leaves out Medicaid shortfall, research and teaching, which hospitals say should count.</li>
-<li>Results move from year to year. Lown's newest edition (2023 data) differs for some hospitals.</li></ul></div>
-<div class="col o"><h3>Opportunities</h3><ul>
-<li>Recalculate each year from IRS Form 990 Schedule H.</li>
-<li>Use NYC Department of Finance property tax exemption values for the city's share.</li>
-<li>Add the state's required community service plans.</li>
-<li>Show it per bed or as a percent of spending, so size does not drive the ranking.</li></ul></div>
+<div class="col s"><h3>Strengths</h3><ul><li>Compares what a hospital gives with the tax break it gets.</li><li>In dollars, so easy to grasp.</li></ul></div>
+<div class="col l"><h3>Limitations</h3><ul><li>2019 data.</li><li>The tax break is an estimate.</li></ul></div>
+<div class="col o"><h3>Better data</h3><ul><li>Update each year from the hospitals' federal tax returns.</li><li>Use the city's own property tax numbers.</li></ul></div>
 </div></section>
 
-<section id="all"><h2>Across all four</h2>
+<section id="all"><h2>All four</h2>
 <div class="grid">
-<div class="col s"><h3>Strengths</h3><ul>
-<li>Uses data the city can get today, with no new reporting.</li>
-<li>Follows one patient path, from access to care to the bill.</li></ul></div>
-<div class="col l"><h3>Limitations</h3><ul>
-<li>None of the four measures medical debt itself.</li>
-<li>Years differ: 2024 for questions 1 to 3, 2019 for question 4.</li></ul></div>
-<div class="col o"><h3>Opportunities</h3><ul>
-<li>Add medical debt itself: court records of hospital lawsuits, credit report data and patient surveys.</li>
-<li>Campus-level reporting and audited figures for all measures.</li></ul></div>
+<div class="col s"><h3>Strengths</h3><ul><li>Uses data that exists today.</li><li>Follows a patient from getting care to getting a bill.</li></ul></div>
+<div class="col l"><h3>Limitations</h3><ul><li>None counts medical debt itself.</li><li>Question 4 uses 2019 data. The rest use 2024.</li></ul></div>
+<div class="col o"><h3>Better data</h3><ul><li>Count hospital lawsuits against patients from court records.</li><li>Add medical debt from credit reports and patient surveys.</li></ul></div>
 </div></section>
 
-<footer>Draft for discussion, not for distribution. Full technical notes: <a href="docs/METHODS.md">docs/METHODS.md</a>. <a href="charts.html">Back to the charts</a>.</footer>
+<footer>Draft for discussion, not for distribution. <a href="docs/METHODS.md">Technical notes</a>. <a href="charts.html">Back to the charts</a>.</footer>
 </main>
 </body></html>
