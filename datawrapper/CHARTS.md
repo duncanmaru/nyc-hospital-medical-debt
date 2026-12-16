@@ -6,7 +6,7 @@ publicly. Each chart carries the note "Draft for discussion, not for distributio
 
 | # | Chart | Link |
 |---|-------|------|
-| 1 | Denying or stalling financial assistance? | https://datawrapper.dwcdn.net/8IoC0/6/ |
+| 1 | Denying or stalling financial assistance? | https://datawrapper.dwcdn.net/8IoC0/7/ |
 | 2 | Giving free care to patients who can't pay? | https://datawrapper.dwcdn.net/l8mcl/2/ |
 | 3 | Treating their share of patients who can't pay? | https://datawrapper.dwcdn.net/Sthr9/5/ |
 | 4 | Providing care worth at least their tax break? | https://datawrapper.dwcdn.net/reeIS/6/ |

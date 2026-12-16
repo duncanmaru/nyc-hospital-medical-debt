@@ -72,7 +72,7 @@ def seglegend(names): return ''.join(f'<span class="lt"><i style="background:{CO
 GROUPNOTE="Groups: DOHMH safety-net hospital list. † One certificate covers several campuses; grouped by its main campus."
 
 # Published Datawrapper versions of each chart (see datawrapper/CHARTS.md)
-DW={1:'8IoC0/6',2:'l8mcl/2',3:'Sthr9/5',4:'reeIS/6'}
+DW={1:'8IoC0/7',2:'l8mcl/2',3:'Sthr9/5',4:'reeIS/6'}
 
 def page(pno, num, title, sub, tiles_html, legend, chart_svg, notes, source):
     return (f'<section class="page" id="m{num}">'
