@@ -7,7 +7,7 @@
 **Live pages:** [Charts](https://duncanmaru.github.io/nyc-hospital-medical-debt/charts.html) · [Notes](https://duncanmaru.github.io/nyc-hospital-medical-debt/notes.html) (data sources, strengths,
 limits and better data for each question) · [Printable version](https://duncanmaru.github.io/nyc-hospital-medical-debt/)
 
-**Why now:** Over 500,000 New Yorkers carry medical debt (NYC Health Department). Under H.R. 1,
+**Why now:** Over 750,000 New Yorkers carry medical debt (NYC Health Department). Under H.R. 1,
 nearly 1 million New Yorkers are expected to lose Medicaid or Essential Plan coverage (NYS Comptroller,
 Dec 2025), and uninsured adults are nearly 3 times as likely to carry medical debt (NYC Health Department,
 JAMA Network Open 2026). Hospitals can work with public health to prevent medical debt: improve their
