@@ -43,7 +43,7 @@ The PSI and Lown charts have one part per group and use the first color.
 
 - **Datawrapper ID:** `8IoC0`
 - **Data:** `chart3_aid_denied_pending_incomplete_2024.csv`, 21 hospitals, lowest first (best on top). Leaves out NYC H+H and hospitals that reported nothing denied, pending or incomplete
-- **Description:** Financial assistance applications denied, pending or incomplete, % of all applications.
+- **Description:** New York law already requires hospitals to offer financial assistance. Debt still builds when hospitals don't screen patients and bill people who qualify. Financial assistance applications denied, pending or incomplete, % of all applications.
   Dashed line: benchmark of 50% or fewer.
 - **Notes:** 2024. Not shown: NYC Health + Hospitals, and hospitals that reported nothing denied,
   pending or incomplete. Draft for discussion, not for distribution.

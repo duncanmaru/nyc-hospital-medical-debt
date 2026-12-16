@@ -140,8 +140,9 @@ M={1:"Applications denied, pending or incomplete, % of all applications.",
  3:"Share of the city's Medicaid and uninsured inpatient stays ÷ share of its beds.",
  4:"Lown Institute: care and services for the community minus the value of the tax exemption, $ millions."}
 
-NOTE="Over 750,000 New Yorkers carry medical debt. Under H.R. 1, nearly 1 million New Yorkers are expected to lose Medicaid or Essential Plan coverage, and uninsured adults are nearly 3 times as likely to carry medical debt. Hospitals can work with public health to prevent medical debt: improve their financial assistance practices, provide more care to the uninsured, and use their large public subsidies to make health care more affordable for all."
+NOTE="Over 750,000 New Yorkers, about 1 in 8 adults, carry medical debt. Under H.R. 1, nearly 1 million New Yorkers are expected to lose Medicaid or Essential Plan coverage, and uninsured adults are nearly 3 times as likely to carry medical debt. Hospitals can work with public health to prevent medical debt: improve their financial assistance practices, provide more care to the uninsured, and use their large public subsidies to make health care more affordable for all."
 SRC='Medical debt: NYC Health Department, JAMA Network Open 2026. Coverage loss: NYS Comptroller, Dec 2025.'
+W1="<b>Why it matters:</b> New York law already requires hospitals to offer financial assistance. Debt still builds when hospitals don't screen patients and bill people who qualify."
 W3='<b>Why it matters:</b> Medicaid prevents medical debt. Uninsured NYC adults are nearly 3 times as likely as adults with public coverage to owe over $500 in medical bills (NYC Health Department, JAMA Network Open 2026). A hospital that treats its share of Medicaid and uninsured patients, and helps them enroll, prevents that debt.'
 W4="<b>Why it matters:</b> Nonprofit hospitals get their tax break in return for caring for their community, starting with patients who can't pay. Of the six furthest below $0, the five with data also treat less than their share of Medicaid and uninsured patients (question 3)."
 # ---------- metric pages ----------
@@ -190,7 +191,7 @@ p2=page(3,2,Q[2], M[2]+" 2024. Benchmark 5%.",
 
 c4=chart(m4,["denied_pct","pending_pct","incomplete_pct"],lambda r:pct(r["not_approved_pct"]),100,lambda v:f"{v:.0f}%",VW=120,
  extra_fn=lambda r:f'of {kround(r["applications"])}',ref=50.0,ref_label="Benchmark: 50%")
-p3=page(2,1,Q[1], M[1]+" 2024. Benchmark 50% or fewer. Grey figure: applications.",
+p3=page(2,1,Q[1], M[1]+" 2024. Benchmark 50% or fewer. Grey figure: applications.</p><p class=\"sub why\">"+W1+"",
  tiles(1,"notapp",pct),LEG+seglegend(["Denied","Pending","Incomplete"]),c4,
  "Not shown: NYC Health + Hospitals; hospitals that reported nothing denied, pending or incomplete ("+", ".join(nodata4)+"); and those not in the 2024 filing ("+", ".join(x for x in d["miss4"] if "H+H" not in x)+"). Pending and incomplete counted at year end.",
  "Source: NY Institutional Cost Report 2024 as filed, Exhibit 50.")

@@ -28,6 +28,8 @@ with each measure's strengths, limits and better data, see the [Notes tab](https
 
 ## 1. Denying or stalling financial assistance? (2024)
 
+**Why it matters:** New York law already requires hospitals to offer financial assistance. Debt still builds when hospitals don't screen patients and bill people who qualify.
+
 ```
 Not approved % = (applications − approved) ÷ applications
                = denied % + pending % + incomplete %
