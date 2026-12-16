@@ -9,17 +9,17 @@ limits and better data for each question) · [Printable version](https://duncanm
 
 A four-question dashboard on what New York City hospitals do to keep patients out of medical
 debt. It sits under the healthcare affordability agenda, medical debt prevention pillar. The
-questions follow a patient's path, from who a hospital serves to whether it provides its fair share of care:
+questions ask whether each hospital meets its obligations to patients who can't pay:
 
 | # | Question | Measure | Year | Benchmark |
 |---|----------|---------|------|-----------|
-| 1 | Serving their share of Medicaid and uninsured patients? | Proportional Share Index (PSI): share of the city's Medicaid and uninsured inpatient stays ÷ share of the city's beds. 1.0 is a fair share. | 2024 | 1.0 or more |
+| 1 | Denying or stalling financial assistance? | Financial assistance applications denied, left pending or incomplete, as a % of all applications. | 2024 | 50% or fewer |
 | 2 | Giving free care to patients who can't pay? | Cost of free and discounted care as a % of operating spending, split into uninsured patients and insured patients' deductibles and copays. | 2024 | 5% or more |
-| 3 | Denying or stalling financial assistance? | Financial assistance applications denied, left pending or incomplete, as a % of all applications. | 2024 | 50% or fewer |
-| 4 | Providing their fair share of care? | Lown Institute fair share: spending on care and services for the community minus the hospital's fair share (the value of its tax exemption), $ millions. Below zero means less care than its fair share. | 2019 | $0 or more |
+| 3 | Treating their share of patients who can't pay? | Proportional Share Index (PSI): share of the city's Medicaid and uninsured inpatient stays ÷ share of the city's beds. 1.0 is a fair share. | 2024 | 1.0 or more |
+| 4 | Providing care worth at least their tax break? | Lown Institute fair share: spending on care and services for the community minus the hospital's fair share (the value of its tax exemption), $ millions. Below zero means less than the tax break is worth. | 2019 | $0 or more |
 
 **Benchmarks and order.** Each chart puts the best performers on top and marks a proposed
-benchmark with a dashed line: 1.0, 5%, 50% or fewer, and $0. These are simple estimates for
+benchmark with a dashed line: 50% or fewer, 5%, 1.0, and $0. These are simple estimates for
 discussion, not standards. Hospitals are colored in three groups, using the DOHMH safety-net hospital list:
 
 | Group | Color | Lighter tints (stacked parts) |
@@ -35,7 +35,8 @@ index.html                  The dashboard as one printable page (5 pages: lead-i
 charts.html                 One web page that embeds the four published Datawrapper charts
 methods.html                Old link, forwards to notes.html
 notes.html                  Notes tab: what each question measures, its data source, strengths, limits and better data
-data/                       One tidy file per question, plus hospital groups and raw cost report values
+data/                       One tidy file per question, plus hospital groups and raw cost report values.
+                            File numbers follow the first draft's order (1 = PSI, 3 = financial assistance).
 datawrapper/                The exact files behind the four Datawrapper charts, and the chart specs
   CHARTS.md                 Titles, descriptions, notes, sources and colors for each chart
 build/                      Python that turns the query results into data/, datawrapper/ and index.html

@@ -20,55 +20,13 @@ with each measure's strengths, limits and better data, see the [Notes tab](https
 - **Specialty hospitals** (hospice, long-term acute, orthopedic, cancer, eye, psychiatric,
   research): Calvary, Henry J. Carter (NYC H+H), Hospital for Special Surgery, Memorial Sloan
   Kettering, NY Eye and Ear (Mount Sinai), Gracie Square and Rockefeller University Hospital.
-  They are left out of question 1 only, as in the published PSI method.
-- **Benchmarks.** Each chart marks a proposed benchmark with a dashed line: 1.0 (question 1),
-  5% (question 2), 50% or fewer (question 3) and $0 (question 4). These are simple estimates for
+  They are left out of question 3 only, as in the published PSI method.
+- **Benchmarks.** Each chart marks a proposed benchmark with a dashed line: 50% or fewer (question 1),
+  5% (question 2), 1.0 (question 3) and $0 (question 4). These are simple estimates for
   discussion, not standards. Best performers are on top in every chart. The lead-in page of the
   printable version shows each group's median hospital against the benchmark.
 
-## 1. Serving their share of Medicaid and uninsured patients? (2024)
-
-**Proportional Share Index (PSI)**
-
-```
-PSI = (hospital's Medicaid + self-pay discharges ÷ NYC total Medicaid + self-pay discharges)
-      ÷ (hospital's beds ÷ NYC total beds)
-```
-
-- **Discharges:** SPARCS 2024 inpatient discharges in the five boroughs, by operating
-  certificate, where the primary payer is Medicaid or Self-Pay (self-pay stands in for
-  uninsured). Query: `sql/4_psi_sparcs_2024.sql`.
-- **Beds:** certified beds from the 2024 cost report, or total beds where certified beds are blank.
-- **Market:** general acute hospitals that appear in both SPARCS and the cost report. Both
-  totals are over this same set. Specialty hospitals are left out. Mount Sinai Brooklyn has no
-  SPARCS rows under its own certificate, so it is not shown.
-- **Benchmark:** 1.0 or more.
-- **Reading it:** 1.0 is a fair share. A hospital with 5% of the city's beds and 5% of these
-  stays scores 1.0; below 1.0 means it serves fewer than its size suggests.
-- **Caveats:** inpatient stays only. Primary payer only. A multi-campus certificate is scored as one.
-- **Method:** Maru et al., "Measuring equitable care in multi-hospital markets," *Health Affairs
-  Scholar*, 2025.
-
-## 2. Giving free care to patients who can't pay? (2024)
-
-```
-Free care % = (Exhibit 49 line 123, column 1 uninsured + column 2 insured) ÷ total operating expenses
-```
-
-- **Source:** NY Institutional Cost Report 2024 as filed.
-  - Exhibit 49, all patients, line 123, cost of charity care: column 1 is uninsured patients
-    (class 4805), column 2 is insured patients' deductibles and copays (class 4806).
-  - Total operating expenses from the same report (Exhibit 26, class 308 line 25). For all 40
-    NYC filers in 2024 it equals total operating expenses on the statement of revenue and
-    expenses (class 285 line 6), $69.9 billion citywide.
-  - Query: `sql/1_icr_by_hospital_2024_reported_2022_audited.sql`.
-- **Benchmark:** 5% or more.
-- **Valued at cost**, not charges.
-- **Left out** (nothing filed on line 123): Calvary, Henry J. Carter (NYC H+H), Mount Sinai
-  Brooklyn and Rockefeller University Hospital.
-- **Caveat:** multi-campus systems file one report for all campuses.
-
-## 3. Denying or stalling financial assistance? (2024)
+## 1. Denying or stalling financial assistance? (2024)
 
 ```
 Not approved % = (applications − approved) ÷ applications
@@ -94,7 +52,49 @@ Not approved % = (applications − approved) ÷ applications
     what happened.
   - Very small counts swing widely. The `applications` column gives the count.
 
-## 4. Providing their fair share of care? (2019)
+## 2. Giving free care to patients who can't pay? (2024)
+
+```
+Free care % = (Exhibit 49 line 123, column 1 uninsured + column 2 insured) ÷ total operating expenses
+```
+
+- **Source:** NY Institutional Cost Report 2024 as filed.
+  - Exhibit 49, all patients, line 123, cost of charity care: column 1 is uninsured patients
+    (class 4805), column 2 is insured patients' deductibles and copays (class 4806).
+  - Total operating expenses from the same report (Exhibit 26, class 308 line 25). For all 40
+    NYC filers in 2024 it equals total operating expenses on the statement of revenue and
+    expenses (class 285 line 6), $69.9 billion citywide.
+  - Query: `sql/1_icr_by_hospital_2024_reported_2022_audited.sql`.
+- **Benchmark:** 5% or more.
+- **Valued at cost**, not charges.
+- **Left out** (nothing filed on line 123): Calvary, Henry J. Carter (NYC H+H), Mount Sinai
+  Brooklyn and Rockefeller University Hospital.
+- **Caveat:** multi-campus systems file one report for all campuses.
+
+## 3. Treating their share of patients who can't pay? (2024)
+
+**Proportional Share Index (PSI)**
+
+```
+PSI = (hospital's Medicaid + self-pay discharges ÷ NYC total Medicaid + self-pay discharges)
+      ÷ (hospital's beds ÷ NYC total beds)
+```
+
+- **Discharges:** SPARCS 2024 inpatient discharges in the five boroughs, by operating
+  certificate, where the primary payer is Medicaid or Self-Pay (self-pay stands in for
+  uninsured). Query: `sql/4_psi_sparcs_2024.sql`.
+- **Beds:** certified beds from the 2024 cost report, or total beds where certified beds are blank.
+- **Market:** general acute hospitals that appear in both SPARCS and the cost report. Both
+  totals are over this same set. Specialty hospitals are left out. Mount Sinai Brooklyn has no
+  SPARCS rows under its own certificate, so it is not shown.
+- **Benchmark:** 1.0 or more.
+- **Reading it:** 1.0 is a fair share. A hospital with 5% of the city's beds and 5% of these
+  stays scores 1.0; below 1.0 means it serves fewer than its size suggests.
+- **Caveats:** inpatient stays only. Primary payer only. A multi-campus certificate is scored as one.
+- **Method:** Maru et al., "Measuring equitable care in multi-hospital markets," *Health Affairs
+  Scholar*, 2025.
+
+## 4. Providing care worth at least their tax break? (2019)
 
 ```
 Fair share = spending on care and services for the community − value of tax exemption

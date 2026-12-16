@@ -21,12 +21,12 @@ its Publish step into `charts.html` and `build/page3.py`.
 |---------|-------|
 | Chart type | Stacked bars (Datawrapper "Stacked Bars") |
 | Width | 600 px |
-| Number format | `0.0` (chart 1 shows two decimals, as in the data) |
-| Totals | Shown after the bars (charts 2 and 3, where a bar has more than one part) |
+| Number format | `0.0` (the PSI chart shows two decimals, as in the data) |
+| Totals | Shown after the bars (free care and financial assistance charts, where a bar has more than one part) |
 | Legend | One entry per column, using the column names |
 | Notes | Year and unit first, then caveats, ending "Draft for discussion, not for distribution." |
 | Order | Best performers on top |
-| Benchmark | Dashed 2 px `#2e2e2e` line (Annotate > Highlight range, type Line) plus a bold label "Benchmark: ..." beside it: 1.0, 5%, 50%, $0 |
+| Benchmark | Dashed 2 px `#2e2e2e` line (Annotate > Highlight range, type Line) plus a bold label "Benchmark: ..." beside it: 50%, 5%, 1.0, $0 |
 
 **Colors.** Each group has one hue; the parts of a stacked bar step from dark to light.
 
@@ -36,17 +36,18 @@ its Publish step into `charts.html` and `build/page3.py`.
 | Other safety net | `#00a383` | `#5fcdb5` | `#b0e7da` |
 | Not safety net | `#5d6672` | `#9ba2ab` | `#d3d7dc` |
 
-Order of parts: chart 2 uninsured, insured copays; chart 3 denied, pending, incomplete.
-Charts 1 and 4 have one part per group and use the first color.
+Order of parts: free care uninsured, insured copays; financial assistance denied, pending, incomplete.
+The PSI and Lown charts have one part per group and use the first color.
 
-## 1. Serving their share of Medicaid and uninsured patients?
+## 1. Denying or stalling financial assistance?
 
-- **Datawrapper ID:** `Sthr9`
-- **Data:** `chart1_share_of_medicaid_uninsured_2024.csv`, 32 hospitals, highest first
-- **Description:** Share of the city's Medicaid and uninsured inpatient stays ÷ share of its beds. Dashed
-  line: benchmark of 1.0, a fair share.
-- **Notes:** 2024. General hospitals in NYC. Draft for discussion, not for distribution.
-- **Source:** NYS SPARCS 2024 discharges; NY Institutional Cost Reports (beds)
+- **Datawrapper ID:** `8IoC0`
+- **Data:** `chart3_aid_denied_pending_incomplete_2024.csv`, 21 hospitals, lowest first (best on top). Leaves out NYC H+H and hospitals that reported nothing denied, pending or incomplete
+- **Description:** Financial assistance applications denied, pending or incomplete, % of all applications.
+  Dashed line: benchmark of 50% or fewer.
+- **Notes:** 2024. Not shown: NYC Health + Hospitals, and hospitals that reported nothing denied,
+  pending or incomplete. Draft for discussion, not for distribution.
+- **Source:** NY Institutional Cost Reports 2024 (Exhibit 50), as filed
 
 ## 2. Giving free care to patients who can't pay?
 
@@ -57,24 +58,24 @@ Charts 1 and 4 have one part per group and use the first color.
 - **Notes:** 2024. Draft for discussion, not for distribution.
 - **Source:** NY Institutional Cost Reports 2024 (Exhibit 49)
 
-## 3. Denying or stalling financial assistance?
+## 3. Treating their share of patients who can't pay?
 
-- **Datawrapper ID:** `8IoC0`
-- **Data:** `chart3_aid_denied_pending_incomplete_2024.csv`, 21 hospitals, lowest first (best on top). Leaves out NYC H+H and hospitals that reported nothing denied, pending or incomplete
-- **Description:** Financial assistance applications denied, pending or incomplete, % of all applications.
-  Dashed line: benchmark of 50% or fewer.
-- **Notes:** 2024. Not shown: NYC Health + Hospitals, and hospitals that reported nothing denied,
-  pending or incomplete. Draft for discussion, not for distribution.
-- **Source:** NY Institutional Cost Reports 2024 (Exhibit 50), as filed
+- **Datawrapper ID:** `Sthr9`
+- **Data:** `chart1_share_of_medicaid_uninsured_2024.csv`, 32 hospitals, highest first
+- **Description:** Share of the city's Medicaid and uninsured inpatient stays ÷ share of its beds. Dashed
+  line: benchmark of 1.0, a fair share.
+- **Notes:** 2024. General hospitals in NYC. Draft for discussion, not for distribution.
+- **Source:** NYS SPARCS 2024 discharges; NY Institutional Cost Reports (beds)
 
-## 4. Providing their fair share of care?
+## 4. Providing care worth at least their tax break?
 
 - **Datawrapper ID:** `reeIS`
 - **Data:** `chart4_lown_fair_share_2019.csv`, 21 private nonprofits, highest first (best on top)
 - **Layout:** values below zero run left of the $0 line, so the bars diverge around $0.
   Value labels off, totals shown after the bars.
-- **Description:** Spending on community care minus the value of the tax exemption (Lown Institute fair
-  share), $ millions. Below zero means less care than its fair share. Dashed line: benchmark of $0.
+- **Description:** Spending on care and services for the community minus the value of the tax exemption
+  (Lown Institute fair share), $ millions. Below zero means less than the tax break is worth.
+  Dashed line: benchmark of $0.
 - **Notes:** 2019. Lown scores private nonprofits only, so public NYC Health + Hospitals is not shown.
   Draft for discussion, not for distribution. (Lown's definitions are in `docs/METHODS.md`.)
 - **Source:** Lown Institute, "Are NYC hospitals earning their tax breaks?" (Nov 2022), 2019 data,

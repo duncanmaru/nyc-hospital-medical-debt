@@ -51,11 +51,11 @@ def chart(rows, segs, label_fn, maxv, tickfmt, ref=None, ref_label="", VW=70, ex
         s.append(f'<text x="{mx:.1f}" y="{yb+19:.1f}" class="medlab" text-anchor="middle">{E(ref_label)}</text>')
     s.append('</svg>'); return "\n".join(s)
 
-# Benchmarks Duncan set on Dec 16, 2026 (simple, proposed): higher is better except question 3.
-BENCH={1:1.0, 2:5.0, 3:50.0, 4:0.0}
-BTXT={1:"1.0", 2:"5%", 3:"50%", 4:"$0"}
-BNOTE={1:"1.0 is a fair share", 2:"or more of operating spending", 3:"or fewer not approved", 4:"or more: at least a fair share"}
-def meets(num,v): return v<=BENCH[num] if num==3 else v>=BENCH[num]
+# Benchmarks Duncan set on Dec 16, 2026 (simple, proposed): higher is better except question 1.
+BENCH={1:50.0, 2:5.0, 3:1.0, 4:0.0}
+BTXT={1:"50%", 2:"5%", 3:"1.0", 4:"$0"}
+BNOTE={1:"or fewer not approved", 2:"or more of operating spending", 3:"1.0 is a fair share", 4:"or more: care worth at least the tax break"}
+def meets(num,v): return v<=BENCH[num] if num==1 else v>=BENCH[num]
 def btile(num):
     return f'<div class="tile bench"><div class="tl">Benchmark</div><div class="tv">{E(BTXT[num])}</div><div class="tn">{E(BNOTE[num])}</div></div>'
 def gtile(num,g,v,fmt):
@@ -72,7 +72,7 @@ def seglegend(names): return ''.join(f'<span class="lt"><i style="background:{CO
 GROUPNOTE="Groups: DOHMH safety-net hospital list. † One certificate covers several campuses; grouped by its main campus."
 
 # Published Datawrapper versions of each chart (see datawrapper/CHARTS.md)
-DW={1:'Sthr9/2',2:'l8mcl/2',3:'8IoC0/4',4:'reeIS/3'}
+DW={1:'8IoC0/5',2:'l8mcl/2',3:'Sthr9/4',4:'reeIS/4'}
 
 def page(pno, num, title, sub, tiles_html, legend, chart_svg, notes, source):
     return (f'<section class="page" id="m{num}">'
@@ -131,13 +131,13 @@ def lowntiles():
     t.append('<div class="tile hh"><div class="tl">NYC Health + Hospitals</div><div class="tv">n/a</div><div class="tn">public, so not scored</div></div>')
     return '<div class="tiles">'+"".join(t)+'</div>'
 
-Q={1:"Serving their share of Medicaid and uninsured patients?",
+Q={1:"Denying or stalling financial assistance?",
  2:"Giving free care to patients who can't pay?",
- 3:"Denying or stalling financial assistance?",
- 4:"Providing their fair share of care?"}
-M={1:"Share of the city's Medicaid and uninsured inpatient stays ÷ share of its beds.",
+ 3:"Treating their share of patients who can't pay?",
+ 4:"Providing care worth at least their tax break?"}
+M={1:"Applications denied, pending or incomplete, % of all applications.",
  2:"Cost of free and discounted care, % of operating spending.",
- 3:"Applications denied, pending or incomplete, % of all applications.",
+ 3:"Share of the city's Medicaid and uninsured inpatient stays ÷ share of its beds.",
  4:"Lown Institute: care and services for the community minus the value of the tax exemption, $ millions."}
 
 # ---------- metric pages ----------
@@ -153,11 +153,11 @@ def _med(v):
 S["notapp"]={g:_med([r["not_approved_pct"] for r in m4 if r["g"]==g]) for g in ("sn","other")}
 def short_of(num, rows, f):
     k=sum(1 for r in rows if not meets(num,r[f])); return k, len(rows)
-k1,n1=short_of(1,m1,"psi"); k2,n2=short_of(2,m2,"pct"); k3,n3=short_of(3,m4,"not_approved_pct"); k4,n4=short_of(4,m5,"fair_share_musd")
+k1,n1=short_of(3,m1,"psi"); k2,n2=short_of(2,m2,"pct"); k3,n3=short_of(1,m4,"not_approved_pct"); k4,n4=short_of(4,m5,"fair_share_musd")
 steps=[
- (1,Q[1],M[1],f'{k1} of {n1} general hospitals fall short',minibars(1,"psi",lambda v:f"{v:.2f}",2.0)),
+ (1,Q[1],M[1],f'{k3} of {n3} hospitals fall short',minibars(1,"notapp",pct,60)),
  (2,Q[2],M[2],f'{k2} of {n2} hospitals fall short; all {sum(1 for r in m2 if r["g"]=="hh")} public hospitals meet it',minibars(2,"unins",pct,14)),
- (3,Q[3],M[3],f'{k3} of {n3} hospitals fall short',minibars(3,"notapp",pct,60)),
+ (3,Q[3],M[3],f'{k1} of {n1} general hospitals fall short',minibars(3,"psi",lambda v:f"{v:.2f}",2.0)),
  (4,Q[4],M[4],f'{k4} of {n4} nonprofits fall short, ${-S["lown_deficit_total"]:.0f}M combined',minilown()),
 ]
 cards=[]
@@ -166,14 +166,14 @@ for i,(n,q,m,h,svg) in enumerate(steps):
     if i<len(steps)-1: cards.append('<div class="arrow" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M2 2 L9 9 L16 2" fill="none" stroke="#9aa5b3" stroke-width="2.2" stroke-linecap="round"/></svg></div>')
 lead=(f'<section class="page lead" id="m0"><header class="band"><span>NYC Hospital Accountability Dashboard</span><span>Draft, page 1 of {NPAGES}</span></header>'
  '<div class="kicker">Healthcare affordability: medical debt prevention</div><h2>How NYC hospitals can prevent medical debt</h2>'
- '<p class="sub">Four questions on a patient\'s path, each with a simple benchmark. Bars show each group\'s median hospital; the dashed line is the benchmark.</p>'
+ '<p class="sub">Four questions on whether hospitals meet their obligations to patients who can\'t pay, each with a simple benchmark. Bars show each group\'s median hospital; the dashed line is the benchmark.</p>'
  f'<div class="legend">{LEG}</div><div class="flow">{"".join(cards)}</div>'
  '<div class="gap"><b>Not shown yet:</b> medical debt itself (court records, surveys), Lown\'s fair share for 2024, and audited 2024 figures.</div>'
  '<div class="foot"><p class="src">Sources: NY Institutional Cost Reports 2024 as filed, not yet audited; SPARCS 2024; Lown Institute, 2019 data. Benchmarks are proposed for discussion.</p></div></section>')
 
 c1=chart(m1,["psi"],lambda r:f'{r["psi"]:.2f}',2.0,lambda v:f"{v:.1f}",ref=1.0,ref_label="Benchmark: 1.0")
-p1=page(2,1,Q[1], M[1]+" 2024. Benchmark 1.0, a fair share.",
- tiles(1,"psi",lambda v:f"{v:.2f}"),LEG,c1,
+p1=page(4,3,Q[3], M[3]+" 2024. Benchmark 1.0, a fair share.",
+ tiles(3,"psi",lambda v:f"{v:.2f}"),LEG,c1,
  "Proportional Share Index: Medicaid and self-pay (uninsured) discharges. Specialty hospitals left out: "+", ".join(d["spec1"])+". Not in SPARCS: "+", ".join(d["miss1"])+".",
  "Sources: SPARCS 2024; NY Institutional Cost Report 2024 (beds). Method: Maru et al., Health Affairs Scholar 2025.")
 
@@ -185,8 +185,8 @@ p2=page(3,2,Q[2], M[2]+" 2024. Benchmark 5%.",
 
 c4=chart(m4,["denied_pct","pending_pct","incomplete_pct"],lambda r:pct(r["not_approved_pct"]),100,lambda v:f"{v:.0f}%",VW=120,
  extra_fn=lambda r:f'of {kround(r["applications"])}',ref=50.0,ref_label="Benchmark: 50%")
-p3=page(4,3,Q[3], M[3]+" 2024. Benchmark 50% or fewer. Grey figure: applications.",
- tiles(3,"notapp",pct),LEG+seglegend(["Denied","Pending","Incomplete"]),c4,
+p3=page(2,1,Q[1], M[1]+" 2024. Benchmark 50% or fewer. Grey figure: applications.",
+ tiles(1,"notapp",pct),LEG+seglegend(["Denied","Pending","Incomplete"]),c4,
  "Not shown: NYC Health + Hospitals; hospitals that reported nothing denied, pending or incomplete ("+", ".join(nodata4)+"); and those not in the 2024 filing ("+", ".join(x for x in d["miss4"] if "H+H" not in x)+"). Pending and incomplete counted at year end.",
  "Source: NY Institutional Cost Report 2024 as filed, Exhibit 50.")
 
@@ -201,12 +201,12 @@ css=open(os.path.join(B,"style3.css")).read()
 doc=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <title>NYC hospital metrics: printable mockup</title>
-<meta name="claude:search" content="A printable draft dashboard on how NYC hospitals can prevent medical debt: a lead-in page and four question pages, one per letter-size sheet, each a bar chart of every hospital. The questions cover share of Medicaid and uninsured patients (Proportional Share Index), free care, financial assistance denied or stalled, and whether nonprofits provide their fair share of care (Lown Institute), each against a simple benchmark, best performers on top. Hospitals are colored as NYC Health + Hospitals, other safety net or not safety net, and each page links to an interactive Datawrapper chart.">
+<meta name="claude:search" content="A printable draft dashboard on how NYC hospitals can prevent medical debt: a lead-in page and four question pages, one per letter-size sheet, each a bar chart of every hospital. The questions cover financial assistance denied or stalled, free care, treating a share of patients who can't pay (Proportional Share Index), and whether nonprofits provide care worth at least their tax break (Lown Institute), each against a simple benchmark, best performers on top. Hospitals are colored as NYC Health + Hospitals, other safety net or not safety net, and each page links to an interactive Datawrapper chart.">
 <style>{css}</style></head><body>
 <div class="toolbar"><label>Highlight a hospital <select id="hl"><option value="">None</option>{opts}</select></label>
 <button onclick="window.print()">Print {NPAGES} pages</button><span class="hint">The lead-in and each question print on their own 8.5 × 11 page.</span></div>
 <div class="intro"><b>Draft mockup for discussion.</b> Numbers come from each hospital's own 2024 filings, SPARCS and the Lown Institute. Pick a hospital above to highlight it on every page before printing.</div>
-{lead}{p1}{p2}{p3}{p4}
+{lead}{p3}{p2}{p1}{p4}
 <script>
 document.getElementById('hl').addEventListener('change', e => {{
   const k = e.target.value;

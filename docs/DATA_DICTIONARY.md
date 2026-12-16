@@ -12,7 +12,7 @@ Percentages are 0 to 100.
 | `hospital` | Display name used in the charts. |
 | `group` | `NYC Health + Hospitals`, `Other safety net` or `Not safety net` (see `docs/METHODS.md`). |
 
-## `data/1_proportional_share_index_2024.csv` — question 1 (32 hospitals)
+## `data/1_proportional_share_index_2024.csv` — question 3 (32 hospitals)
 
 | Column | Meaning |
 |--------|---------|
@@ -36,7 +36,7 @@ Percentages are 0 to 100.
 | `charity_care_cost_insured_usd` | Exhibit 49 line 123, column 2. |
 | `operating_expenses_usd` | Total operating expenses. |
 
-## `data/3_financial_aid_denied_pending_incomplete_2024.csv` — question 3 (37)
+## `data/3_financial_aid_denied_pending_incomplete_2024.csv` — question 1 (37)
 
 | Column | Meaning |
 |--------|---------|
@@ -58,7 +58,7 @@ Percentages are 0 to 100.
 
 | Column | Meaning |
 |--------|---------|
-| `specialty` | `True` for specialty hospitals left out of question 1. |
+| `specialty` | `True` for specialty hospitals left out of question 3 (PSI). |
 | `note` | Why a hospital's group needs a word: a safety-net campus inside the certificate, or not on the safety-net list. |
 
 ## `data/icr_raw_values_2022_audited_2024_reported.csv` (80 = 40 hospitals × 2 years)
