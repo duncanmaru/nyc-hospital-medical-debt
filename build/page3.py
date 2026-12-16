@@ -63,14 +63,16 @@ def gtile(num,g,v,fmt):
     return f'<div class="tile {g}"><div class="tl">{E(GL[g])}</div><div class="tv">{E(fmt(v))}</div><div class="tn">median · <b class="{"ok" if ok else "short"}">{"meets benchmark" if ok else "falls short"}</b></div></div>'
 def tiles(num, key, fmt):
     m=S[key]
-    return '<div class="tiles">'+btile(num)+"".join(gtile(num,g,m[g],fmt) for g in ("hh","sn","other"))+'</div>'
+    t=btile(num)+"".join(gtile(num,g,m[g],fmt) for g in ("hh","sn","other") if g in m)
+    if "hh" not in m: t+='<div class="tile hh"><div class="tl">NYC Health + Hospitals</div><div class="tv">n/a</div><div class="tn">not shown</div></div>'
+    return '<div class="tiles">'+t+'</div>'
 
 LEG=''.join(f'<span><i style="background:{COL[g][0]}"></i>{GL[g]}</span>' for g in ("hh","sn","other"))
 def seglegend(names): return ''.join(f'<span class="lt"><i style="background:{COL["other"][j]}"></i>{E(n)}</span>' for j,n in enumerate(names))
 GROUPNOTE="Groups: DOHMH safety-net hospital list. † One certificate covers several campuses; grouped by its main campus."
 
 # Published Datawrapper versions of each chart (see datawrapper/CHARTS.md)
-DW={1:'Sthr9/2',2:'l8mcl/2',3:'8IoC0/3',4:'reeIS/3'}
+DW={1:'Sthr9/2',2:'l8mcl/2',3:'8IoC0/4',4:'reeIS/3'}
 
 def page(pno, num, title, sub, tiles_html, legend, chart_svg, notes, source):
     return (f'<section class="page" id="m{num}">'
@@ -82,7 +84,7 @@ def page(pno, num, title, sub, tiles_html, legend, chart_svg, notes, source):
 # ---------- lead-in ----------
 def minibars(num, key, fmt, maxv):
     m=S[key]; W=250; rows=[]; ref=BENCH[num]; rx=200*ref/maxv
-    for i,g in enumerate(("hh","sn","other")):
+    for i,g in enumerate([g for g in ("hh","sn","other") if g in m]):
         v=m[g]; w=max(2, 200*min(v,maxv)/maxv); y=18+i*20
         rows.append(f'<rect x="0" y="{y}" width="{w:.1f}" height="13" rx="3" fill="{COL[g][0]}"/><text x="{w+6:.1f}" y="{y+10.5}" class="mv">{E(fmt(v))}</text>')
     refl=(f'<line x1="{rx:.1f}" y1="14" x2="{rx:.1f}" y2="78" class="ref"/>'
@@ -142,6 +144,13 @@ M={1:"Share of the city's Medicaid and uninsured inpatient stays ÷ share of its
 m1,m2,m4,m5=d["m1"],d["m2"],d["m4"],d["m5"]
 m1=sorted(m1,key=lambda r:-r["psi"]); m2=sorted(m2,key=lambda r:-r["pct"])
 m4=sorted(m4,key=lambda r:(r["not_approved_pct"],-r["applications"])); m5=sorted(m5,key=lambda r:-r["fair_share_musd"])
+# Question 3 leaves out NYC H+H and hospitals that reported nothing denied, pending or incomplete.
+def _blank4(r): return (r["denied_pct"] or 0)+(r["pending_pct"] or 0)+(r["incomplete_pct"] or 0)==0
+nodata4=[r["hospital"] for r in m4 if r["g"]!="hh" and _blank4(r)]
+m4=[r for r in m4 if r["g"]!="hh" and not _blank4(r)]
+def _med(v):
+    v=sorted(v); n=len(v); return v[n//2] if n%2 else (v[n//2-1]+v[n//2])/2
+S["notapp"]={g:_med([r["not_approved_pct"] for r in m4 if r["g"]==g]) for g in ("sn","other")}
 def short_of(num, rows, f):
     k=sum(1 for r in rows if not meets(num,r[f])); return k, len(rows)
 k1,n1=short_of(1,m1,"psi"); k2,n2=short_of(2,m2,"pct"); k3,n3=short_of(3,m4,"not_approved_pct"); k4,n4=short_of(4,m5,"fair_share_musd")
@@ -178,7 +187,7 @@ c4=chart(m4,["denied_pct","pending_pct","incomplete_pct"],lambda r:pct(r["not_ap
  extra_fn=lambda r:f'of {kround(r["applications"])}',ref=50.0,ref_label="Benchmark: 50%")
 p3=page(4,3,Q[3], M[3]+" 2024. Benchmark 50% or fewer. Grey figure: applications.",
  tiles(3,"notapp",pct),LEG+seglegend(["Denied","Pending","Incomplete"]),c4,
- "Not in the 2024 filing: "+", ".join(d["miss4"])+". Pending and incomplete counted at year end. Some hospitals at 0% leave these lines blank.",
+ "Not shown: NYC Health + Hospitals; hospitals that reported nothing denied, pending or incomplete ("+", ".join(nodata4)+"); and those not in the 2024 filing ("+", ".join(x for x in d["miss4"] if "H+H" not in x)+"). Pending and incomplete counted at year end.",
  "Source: NY Institutional Cost Report 2024 as filed, Exhibit 50.")
 
 c5=dchart(m5,"fair_share_musd",-500,100,100)

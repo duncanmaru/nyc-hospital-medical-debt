@@ -8,7 +8,7 @@ publicly. Each chart carries the note "Draft for discussion, not for distributio
 |---|-------|------|
 | 1 | Serving their share of Medicaid and uninsured patients? | https://datawrapper.dwcdn.net/Sthr9/2/ |
 | 2 | Giving free care to patients who can't pay? | https://datawrapper.dwcdn.net/l8mcl/2/ |
-| 3 | Denying or stalling financial assistance? | https://datawrapper.dwcdn.net/8IoC0/3/ |
+| 3 | Denying or stalling financial assistance? | https://datawrapper.dwcdn.net/8IoC0/4/ |
 | 4 | Providing their fair share of care? | https://datawrapper.dwcdn.net/reeIS/3/ |
 
 [`../charts.html`](../charts.html) embeds all four on one page. When a chart is republished,
@@ -60,11 +60,11 @@ Charts 1 and 4 have one part per group and use the first color.
 ## 3. Denying or stalling financial assistance?
 
 - **Datawrapper ID:** `8IoC0`
-- **Data:** `chart3_aid_denied_pending_incomplete_2024.csv`, 37 hospitals, lowest first (best on top)
+- **Data:** `chart3_aid_denied_pending_incomplete_2024.csv`, 21 hospitals, lowest first (best on top). Leaves out NYC H+H and hospitals that reported nothing denied, pending or incomplete
 - **Description:** Financial assistance applications denied, pending or incomplete, % of all applications.
   Dashed line: benchmark of 50% or fewer.
-- **Notes:** 2024. Pending and incomplete counted at year end. Some hospitals at 0% may leave these
-  lines blank. Draft for discussion, not for distribution.
+- **Notes:** 2024. Not shown: NYC Health + Hospitals, and hospitals that reported nothing denied,
+  pending or incomplete. Draft for discussion, not for distribution.
 - **Source:** NY Institutional Cost Reports 2024 (Exhibit 50), as filed
 
 ## 4. Providing their fair share of care?

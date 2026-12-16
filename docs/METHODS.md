@@ -76,6 +76,9 @@ Not approved % = (applications − approved) ÷ applications
   approved. The `not_broken_out_pct` column is 0 throughout.
 - **Left out** (no applications or no approved count): Harlem (NYC H+H), Gracie Square and
   Rockefeller University Hospital.
+- **Not shown in the chart:** NYC Health + Hospitals facilities, and hospitals that reported
+  nothing denied, pending or incomplete (Jamaica, Flushing, Richmond University, St. John's
+  Episcopal, SBH Health System, SUNY Downstate). Their figures stay in the data file.
 - **Caveats:**
   - Nine hospitals report every application approved (0%). Several of them leave the denied,
     pending and incomplete lines blank. That may reflect how they fill in the form rather than
