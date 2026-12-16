@@ -8,11 +8,16 @@ TXT={"hh":"#1b64b8","sn":"#00745d","other":"#4d5866"}
 GL={"hh":"NYC Health + Hospitals","sn":"Other safety net","other":"Not safety net"}
 MIX=set(d["mixed"]); NPAGES=5
 def short(n): return n.replace("(NYC H+H)","(H+H)")+(" †" if n in MIX else "")
+from decimal import Decimal, ROUND_HALF_UP
+def hu(v,d=0):
+    """Round half away from zero (as Datawrapper does), not Python's half-to-even."""
+    q=Decimal(1).scaleb(-d)
+    return f"{Decimal(str(v)).quantize(q,rounding=ROUND_HALF_UP):.{d}f}"
 def pct(v):
     if v is None: return ""
     if v==0: return "0%"
     if v<0.5: return "<1%"
-    return f"{v:.0f}%"
+    return f"{hu(v)}%"
 def kround(n):
     if n<1000: return f"{n:,}"
     if n<10000: return f"{n:,}"
@@ -21,7 +26,7 @@ def kround(n):
 def usd(v): return f"${v:.2f}"
 def dm(v):
     sg="+" if v>=0 else "−"; a=abs(v)
-    return f"{sg}<$1M" if 0<a<0.5 else f"{sg}${a:.0f}M"
+    return f"{sg}<$1M" if 0<a<0.5 else f"{sg}${hu(a)}M"
 def big(v): return f"${v/1e9:.1f}B" if v>=1e9 else f"${v/1e6:.0f}M"
 
 def chart(rows, segs, label_fn, maxv, tickfmt, ref=None, ref_label="", VW=70, extra_fn=None, ticks=5, avail=540):
@@ -165,8 +170,8 @@ k1,n1=short_of(3,m1,"psi"); k2,n2=short_of(2,m2,"pct"); k3,n3=short_of(1,m4,"not
 steps=[
  (1,Q[1],M[1],f'{k3} of {n3} hospitals fall short',minibars(1,"notapp",pct,30)),
  (2,Q[2],M[2],f'{k2} of {n2} hospitals fall short; all {sum(1 for r in m2 if r["g"]=="hh")} public hospitals meet it',minibars(2,"unins",pct,14)),
- (3,Q[3],M[3],f'{k1} of {n1} general hospitals fall short',minibars(3,"psi",lambda v:f"{v:.1f}",2.0)),
- (4,Q[4],M[4],f'{k4} of {n4} nonprofits fall short, ${-S["lown_deficit_total"]:.0f}M combined',minilown()),
+ (3,Q[3],M[3],f'{k1} of {n1} general hospitals fall short',minibars(3,"psi",lambda v:hu(v,1),2.0)),
+ (4,Q[4],M[4],f'{k4} of {n4} nonprofits fall short, ${hu(-S["lown_deficit_total"])}M combined',minilown()),
 ]
 cards=[]
 for i,(n,q,m,h,svg) in enumerate(steps):
@@ -180,9 +185,9 @@ lead=(f'<section class="page lead" id="m0"><header class="band"><span>NYC Hospit
  '<div class="gap"><b>Not shown yet:</b> medical debt itself (court records, surveys) and audited 2024 figures.</div>'
  '<div class="foot"><p class="src">Sources: NY Institutional Cost Reports 2024 as filed, not yet audited; SPARCS 2024; Lown Institute, 2023 data (2026 report). '+E(SRC)+' Benchmarks are proposed for discussion.</p></div></section>')
 
-c1=chart(m1,["psi"],lambda r:f'{r["psi"]:.1f}',2.0,lambda v:f"{v:.1f}",ref=1.0,ref_label="Benchmark: 1.0",avail=470)
+c1=chart(m1,["psi"],lambda r:hu(r["psi"],1),2.0,lambda v:f"{v:.1f}",ref=1.0,ref_label="Benchmark: 1.0",avail=470)
 p1=page(4,3,Q[3], M[3]+" 2024. Benchmark 1.0, a fair share.</p><p class=\"sub why\">"+W3+"",
- tiles(3,"psi",lambda v:f"{v:.1f}"),LEG,c1,
+ tiles(3,"psi",lambda v:hu(v,1)),LEG,c1,
  "Proportional Share Index: Medicaid and self-pay (uninsured) discharges. Specialty hospitals left out: "+", ".join(d["spec1"])+". Not in SPARCS: "+", ".join(d["miss1"])+".",
  "Sources: SPARCS 2024; NY Institutional Cost Report 2024 (beds). Method: Maru et al., Health Affairs Scholar 2025.")
 
