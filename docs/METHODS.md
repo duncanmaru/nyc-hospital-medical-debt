@@ -21,7 +21,7 @@ with each measure's strengths, limits and better data, see the [Notes tab](https
   research): Calvary, Henry J. Carter (NYC H+H), Hospital for Special Surgery, Memorial Sloan
   Kettering, NY Eye and Ear (Mount Sinai), Gracie Square and Rockefeller University Hospital.
   They are left out of question 3 only, as in the published PSI method.
-- **Benchmarks.** Each chart marks a proposed benchmark with a dashed line: 50% or fewer (question 1),
+- **Benchmarks.** Each chart marks a proposed benchmark with a dashed line: 10% or fewer (question 1),
   5% (question 2), 1.0 (question 3) and $0 (question 4). These are simple estimates for
   discussion, not standards. Best performers are on top in every chart. The lead-in page of the
   printable version shows each group's median hospital against the benchmark.
@@ -37,7 +37,7 @@ Not approved % = (applications − approved) ÷ applications
 
 - **Source:** NY Institutional Cost Report 2024 as filed, Exhibit 50 (Patient Financial Aid
   Report), all-county total.
-- **Benchmark:** 50% or fewer.
+- **Benchmark:** 10% or fewer.
 - **Pending and incomplete** are counted at year end.
 - **Not used yet:** Exhibit 50 line 7 reports the Medicaid applications each hospital helped
   patients file, and their outcomes.

@@ -20,13 +20,13 @@ questions ask whether each hospital meets its obligations to patients who can't 
 
 | # | Question | Measure | Year | Benchmark |
 |---|----------|---------|------|-----------|
-| 1 | Denying or stalling financial assistance? | Financial assistance applications denied, left pending or incomplete, as a % of all applications. | 2024 | 50% or fewer |
+| 1 | Denying or stalling financial assistance? | Financial assistance applications denied, left pending or incomplete, as a % of all applications. | 2024 | 10% or fewer |
 | 2 | Giving free care to patients who can't pay? | Cost of free and discounted care as a % of operating spending, split into uninsured patients and insured patients' deductibles and copays. | 2024 | 5% or more |
 | 3 | Treating their share of patients who can't pay? | Proportional Share Index (PSI): share of the city's Medicaid and uninsured inpatient stays ÷ share of the city's beds. 1.0 is a fair share. | 2024 | 1.0 or more |
 | 4 | Providing care worth at least their tax break? | Lown Institute fair share: spending on care and services for the community minus the hospital's fair share (the value of its tax exemption), $ millions. Below zero means less than the tax break is worth. | 2023 | $0 or more |
 
 **Benchmarks and order.** Each chart puts the best performers on top and marks a proposed
-benchmark with a dashed line: 50% or fewer, 5%, 1.0, and $0. These are simple estimates for
+benchmark with a dashed line: 10% or fewer, 5%, 1.0, and $0. These are simple estimates for
 discussion, not standards. Hospitals are colored in three groups, using the DOHMH safety-net hospital list:
 
 | Group | Color | Lighter tints (stacked parts) |

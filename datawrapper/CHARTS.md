@@ -26,7 +26,7 @@ its Publish step into `charts.html` and `build/page3.py`.
 | Legend | One entry per column, using the column names |
 | Notes | Year and unit first, then caveats, ending "Draft for discussion, not for distribution." |
 | Order | Best performers on top |
-| Benchmark | Dashed 2 px `#2e2e2e` line (Annotate > Highlight range, type Line) plus a bold label "Benchmark: ..." beside it: 50%, 5%, 1.0, $0 |
+| Benchmark | Dashed 2 px `#2e2e2e` line (Annotate > Highlight range, type Line) plus a bold label "Benchmark: ..." beside it: 10%, 5%, 1.0, $0 |
 
 **Colors.** Each group has one hue; the parts of a stacked bar step from dark to light.
 
@@ -44,7 +44,7 @@ The PSI and Lown charts have one part per group and use the first color.
 - **Datawrapper ID:** `8IoC0`
 - **Data:** `chart3_aid_denied_pending_incomplete_2024.csv`, 21 hospitals, lowest first (best on top). Leaves out NYC H+H and hospitals that reported nothing denied, pending or incomplete
 - **Description:** New York law already requires hospitals to offer financial assistance. Debt still builds when hospitals don't screen patients and bill people who qualify. Financial assistance applications denied, pending or incomplete, % of all applications.
-  Dashed line: benchmark of 50% or fewer.
+  Dashed line: benchmark of 10% or fewer.
 - **Notes:** 2024. Not shown: NYC Health + Hospitals, and hospitals that reported nothing denied,
   pending or incomplete. Draft for discussion, not for distribution.
 - **Source:** NY Institutional Cost Reports 2024 (Exhibit 50), as filed

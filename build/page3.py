@@ -52,8 +52,8 @@ def chart(rows, segs, label_fn, maxv, tickfmt, ref=None, ref_label="", VW=70, ex
     s.append('</svg>'); return "\n".join(s)
 
 # Benchmarks Duncan set on Dec 16, 2026 (simple, proposed): higher is better except question 1.
-BENCH={1:50.0, 2:5.0, 3:1.0, 4:0.0}
-BTXT={1:"50%", 2:"5%", 3:"1.0", 4:"$0"}
+BENCH={1:10.0, 2:5.0, 3:1.0, 4:0.0}
+BTXT={1:"10%", 2:"5%", 3:"1.0", 4:"$0"}
 BNOTE={1:"or fewer not approved", 2:"or more of operating spending", 3:"1.0 is a fair share", 4:"or more: care worth at least the tax break"}
 def meets(num,v): return v<=BENCH[num] if num==1 else v>=BENCH[num]
 def btile(num):
@@ -191,8 +191,8 @@ p2=page(3,2,Q[2], M[2]+" 2024. Benchmark 5%.",
  "Source: NY Institutional Cost Report 2024 as filed, Exhibit 49 line 123 ÷ operating expenses.")
 
 c4=chart(m4,["denied_pct","pending_pct","incomplete_pct"],lambda r:pct(r["not_approved_pct"]),100,lambda v:f"{v:.0f}%",VW=120,
- extra_fn=lambda r:f'of {kround(r["applications"])}',ref=50.0,ref_label="Benchmark: 50%")
-p3=page(2,1,Q[1], M[1]+" 2024. Benchmark 50% or fewer. Grey figure: applications.</p><p class=\"sub why\">"+W1+"",
+ extra_fn=lambda r:f'of {kround(r["applications"])}',ref=10.0,ref_label="Benchmark: 10%")
+p3=page(2,1,Q[1], M[1]+" 2024. Benchmark 10% or fewer. Grey figure: applications.</p><p class=\"sub why\">"+W1+"",
  tiles(1,"notapp",pct),LEG+seglegend(["Denied","Pending","Incomplete"]),c4,
  "Not shown: NYC Health + Hospitals; hospitals that reported nothing denied, pending or incomplete ("+", ".join(nodata4)+"); and those not in the 2024 filing ("+", ".join(x for x in d["miss4"] if "H+H" not in x)+"). Pending and incomplete counted at year end.",
  "Source: NY Institutional Cost Report 2024 as filed, Exhibit 50.")
