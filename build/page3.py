@@ -165,7 +165,7 @@ for i,(n,q,m,h,svg) in enumerate(steps):
     cards.append(f'<a class="step" href="#m{n}"><div class="num">{n}</div><div class="stxt"><div class="q">{E(q)}</div><div class="m">{E(m)}</div><div class="h">{E(h)}</div></div><div class="sviz">{svg}</div></a>')
     if i<len(steps)-1: cards.append('<div class="arrow" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M2 2 L9 9 L16 2" fill="none" stroke="#9aa5b3" stroke-width="2.2" stroke-linecap="round"/></svg></div>')
 lead=(f'<section class="page lead" id="m0"><header class="band"><span>NYC Hospital Accountability Dashboard</span><span>Draft, page 1 of {NPAGES}</span></header>'
- '<div class="kicker">Healthcare affordability: medical debt prevention</div><h2>How NYC hospitals prevent medical debt</h2>'
+ '<div class="kicker">Healthcare affordability: medical debt prevention</div><h2>How NYC hospitals can prevent medical debt</h2>'
  '<p class="sub">Four questions on a patient\'s path, each with a simple benchmark. Bars show each group\'s median hospital; the dashed line is the benchmark.</p>'
  f'<div class="legend">{LEG}</div><div class="flow">{"".join(cards)}</div>'
  '<div class="gap"><b>Not shown yet:</b> medical debt itself (court records, surveys), Lown\'s fair share for 2024, and audited 2024 figures.</div>'
@@ -201,7 +201,7 @@ css=open(os.path.join(B,"style3.css")).read()
 doc=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <title>NYC hospital metrics: printable mockup</title>
-<meta name="claude:search" content="A printable draft dashboard on how NYC hospitals prevent medical debt: a lead-in page and four question pages, one per letter-size sheet, each a bar chart of every hospital. The questions cover share of Medicaid and uninsured patients (Proportional Share Index), free care, financial assistance denied or stalled, and whether nonprofits provide their fair share of care (Lown Institute), each against a simple benchmark, best performers on top. Hospitals are colored as NYC Health + Hospitals, other safety net or not safety net, and each page links to an interactive Datawrapper chart.">
+<meta name="claude:search" content="A printable draft dashboard on how NYC hospitals can prevent medical debt: a lead-in page and four question pages, one per letter-size sheet, each a bar chart of every hospital. The questions cover share of Medicaid and uninsured patients (Proportional Share Index), free care, financial assistance denied or stalled, and whether nonprofits provide their fair share of care (Lown Institute), each against a simple benchmark, best performers on top. Hospitals are colored as NYC Health + Hospitals, other safety net or not safety net, and each page links to an interactive Datawrapper chart.">
 <style>{css}</style></head><body>
 <div class="toolbar"><label>Highlight a hospital <select id="hl"><option value="">None</option>{opts}</select></label>
 <button onclick="window.print()">Print {NPAGES} pages</button><span class="hint">The lead-in and each question print on their own 8.5 × 11 page.</span></div>

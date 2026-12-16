@@ -1,4 +1,4 @@
-# How NYC hospitals prevent medical debt
+# How NYC hospitals can prevent medical debt
 
 > **Draft for discussion, not for distribution.** This is a working mockup of a by-hospital
 > dashboard. The 2024 cost report figures are as filed by hospitals and have not yet been
