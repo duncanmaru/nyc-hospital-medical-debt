@@ -73,6 +73,11 @@ Free care % = (Exhibit 49 line 123, column 1 uninsured + column 2 insured) ÷ to
 
 ## 3. Treating their share of patients who can't pay? (2024)
 
+**Why it matters:** Medicaid prevents medical debt. Uninsured NYC adults are nearly 3 times as likely as
+adults with public coverage to owe over $500 in medical bills (NYC Health Department, JAMA Network Open
+2026). A hospital that treats its share of Medicaid and uninsured patients, and helps them enroll,
+prevents that debt.
+
 **Proportional Share Index (PSI)**
 
 ```
@@ -95,6 +100,12 @@ PSI = (hospital's Medicaid + self-pay discharges ÷ NYC total Medicaid + self-pa
   Scholar*, 2025.
 
 ## 4. Providing care worth at least their tax break? (2019)
+
+**Why it matters:** Nonprofit hospitals get their tax break in return for caring for their community,
+starting with patients who can't pay. Of the six furthest below $0, the five with PSI data (NewYork-Presbyterian,
+NYU Langone, Mount Sinai Hospital, Staten Island University, Mount Sinai West and Morningside) also have a
+PSI below 1.0 in 2024. NYP Brooklyn Methodist has no PSI because its 2019 Lown entry is not matched to a
+2024 operating certificate. The two measures come from different years (2019 and 2024).
 
 ```
 Fair share = spending on care and services for the community − value of tax exemption

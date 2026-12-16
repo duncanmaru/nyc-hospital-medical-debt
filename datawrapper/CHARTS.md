@@ -62,8 +62,9 @@ The PSI and Lown charts have one part per group and use the first color.
 
 - **Datawrapper ID:** `Sthr9`
 - **Data:** `chart1_share_of_medicaid_uninsured_2024.csv`, 32 hospitals, highest first
-- **Description:** Share of the city's Medicaid and uninsured inpatient stays ÷ share of its beds. Dashed
-  line: benchmark of 1.0, a fair share.
+- **Description:** Medicaid prevents medical debt: uninsured NYC adults are nearly 3 times as likely as
+  adults with public coverage to owe over $500 in medical bills (JAMA Network Open 2026). Share of the
+  city's Medicaid and uninsured inpatient stays ÷ share of its beds. Dashed line: benchmark of 1.0, a fair share.
 - **Notes:** 2024. General hospitals in NYC. Draft for discussion, not for distribution.
 - **Source:** NYS SPARCS 2024 discharges; NY Institutional Cost Reports (beds)
 
@@ -73,7 +74,8 @@ The PSI and Lown charts have one part per group and use the first color.
 - **Data:** `chart4_lown_fair_share_2019.csv`, 21 private nonprofits, highest first (best on top)
 - **Layout:** values below zero run left of the $0 line, so the bars diverge around $0.
   Value labels off, totals shown after the bars.
-- **Description:** Spending on care and services for the community minus the value of the tax exemption
+- **Description:** Nonprofit hospitals get their tax break in return for caring for their community, starting
+  with patients who can't pay. Spending on care and services for the community minus the value of the tax exemption
   (Lown Institute fair share), $ millions. Below zero means less than the tax break is worth.
   Dashed line: benchmark of $0.
 - **Notes:** 2019. Lown scores private nonprofits only, so public NYC Health + Hospitals is not shown.

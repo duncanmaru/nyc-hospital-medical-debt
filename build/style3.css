@@ -64,3 +64,5 @@ svg.chart { width:100%; height:auto; display:block; }
 .tile.bench .tv { color:var(--ink); }
 .tn b { font-weight:700; } .tn b.ok { color:#14181f; } .tn b.short { color:#14181f; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:2px; }
 .mini .mb { font-size:10px; font-weight:700; fill:var(--ink); }
+
+.sub.why { color:var(--ink,#1f2937); margin-top:-6px; }
