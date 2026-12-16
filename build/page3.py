@@ -88,7 +88,7 @@ def minibars(num, key, fmt, maxv):
         v=m[g]; w=max(2, 200*min(v,maxv)/maxv); y=18+i*20
         rows.append(f'<rect x="0" y="{y}" width="{w:.1f}" height="13" rx="3" fill="{COL[g][0]}"/><text x="{w+6:.1f}" y="{y+10.5}" class="mv">{E(fmt(v))}</text>')
     refl=(f'<line x1="{rx:.1f}" y1="14" x2="{rx:.1f}" y2="78" class="ref"/>'
-          f'<text x="{rx:.1f}" y="10" class="mb" text-anchor="middle">Benchmark {E(BTXT[num])}</text>')
+          f'<text x="{max(rx,42):.1f}" y="10" class="mb" text-anchor="middle">Benchmark {E(BTXT[num])}</text>')
     return f'<svg viewBox="0 0 {W} 80" width="{W}" height="80" class="mini" role="img" aria-label="Group medians against the benchmark">{refl}{"".join(rows)}</svg>'
 
 def minilown():
@@ -161,7 +161,7 @@ def short_of(num, rows, f):
     k=sum(1 for r in rows if not meets(num,r[f])); return k, len(rows)
 k1,n1=short_of(3,m1,"psi"); k2,n2=short_of(2,m2,"pct"); k3,n3=short_of(1,m4,"not_approved_pct"); k4,n4=short_of(4,m5,"fair_share_musd")
 steps=[
- (1,Q[1],M[1],f'{k3} of {n3} hospitals fall short',minibars(1,"notapp",pct,60)),
+ (1,Q[1],M[1],f'{k3} of {n3} hospitals fall short',minibars(1,"notapp",pct,30)),
  (2,Q[2],M[2],f'{k2} of {n2} hospitals fall short; all {sum(1 for r in m2 if r["g"]=="hh")} public hospitals meet it',minibars(2,"unins",pct,14)),
  (3,Q[3],M[3],f'{k1} of {n1} general hospitals fall short',minibars(3,"psi",lambda v:f"{v:.2f}",2.0)),
  (4,Q[4],M[4],f'{k4} of {n4} nonprofits fall short, ${-S["lown_deficit_total"]:.0f}M combined',minilown()),
