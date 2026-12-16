@@ -22,8 +22,8 @@ def kround(n):
 def usd(v): return f"${v:.2f}"
 def big(v): return f"${v/1e9:.1f}B" if v>=1e9 else f"${v/1e6:.0f}M"
 
-def chart(rows, segs, label_fn, maxv, tickfmt, ref=None, ref_label="", VW=70, extra_fn=None, ticks=5):
-    n=len(rows); W=720; LW=250; PW=W-LW-VW; top=22; avail=540
+def chart(rows, segs, label_fn, maxv, tickfmt, ref=None, ref_label="", VW=70, extra_fn=None, ticks=5, avail=540):
+    n=len(rows); W=720; LW=250; PW=W-LW-VW; top=22
     bh=min(20, avail/n); bar=max(8, bh*0.66); H=int(top+n*bh+30)
     s=[f'<svg class="chart" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img">']
     for t in range(ticks+1):
@@ -176,7 +176,7 @@ lead=(f'<section class="page lead" id="m0"><header class="band"><span>NYC Hospit
  '<div class="gap"><b>Not shown yet:</b> medical debt itself (court records, surveys), Lown\'s fair share for 2024, and audited 2024 figures.</div>'
  '<div class="foot"><p class="src">Sources: NY Institutional Cost Reports 2024 as filed, not yet audited; SPARCS 2024; Lown Institute, 2019 data. '+E(SRC)+' Benchmarks are proposed for discussion.</p></div></section>')
 
-c1=chart(m1,["psi"],lambda r:f'{r["psi"]:.2f}',2.0,lambda v:f"{v:.1f}",ref=1.0,ref_label="Benchmark: 1.0")
+c1=chart(m1,["psi"],lambda r:f'{r["psi"]:.2f}',2.0,lambda v:f"{v:.1f}",ref=1.0,ref_label="Benchmark: 1.0",avail=470)
 p1=page(4,3,Q[3], M[3]+" 2024. Benchmark 1.0, a fair share.</p><p class=\"sub why\">"+W3+"",
  tiles(3,"psi",lambda v:f"{v:.2f}"),LEG,c1,
  "Proportional Share Index: Medicaid and self-pay (uninsured) discharges. Specialty hospitals left out: "+", ".join(d["spec1"])+". Not in SPARCS: "+", ".join(d["miss1"])+".",
