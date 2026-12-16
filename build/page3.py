@@ -229,7 +229,7 @@ for i,(n,q,m,h,svg) in enumerate(steps):
     ocards.append(f'<a class="step" href="#q{n}"><div class="num">{n}</div><div class="stxt"><div class="q">{E(q)}</div><div class="m">{E(m)}</div><div class="h">{E(h)}</div></div><div class="sviz">{svg}</div></a>')
     if i<len(steps)-1: ocards.append('<div class="arrow" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M2 2 L9 9 L16 2" fill="none" stroke="#9aa5b3" stroke-width="2.2" stroke-linecap="round"/></svg></div>')
 ocss=('<style id="ovcss">#overview h2{font-size:20px;margin:0 0 4px;color:var(--navy)}#overview .osub{color:var(--muted);font-size:14px;margin:0 0 10px}'
- '#overview .legend{font-size:13px;margin-bottom:4px}#overview .flow{display:flex;flex-direction:column;margin-top:8px}'
+ '#overview .legend{font-size:13px;margin-top:12px}#overview .flow{display:flex;flex-direction:column;margin-top:16px}'
  '#overview .step{display:grid;grid-template-columns:40px 1fr 250px;gap:14px;align-items:center;padding:12px 14px;border:1px solid #dfe4ea;border-radius:12px;color:inherit;text-decoration:none;background:#fff}'
  '#overview .step:hover{border-color:#9fb6d3;background:#f8fbff}'
  '#overview .num{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}'
@@ -239,11 +239,10 @@ ocss=('<style id="ovcss">#overview h2{font-size:20px;margin:0 0 4px;color:var(--
  '#overview .ref{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 3}'
  '#overview .gap{margin-top:12px;background:#fff8e6;border:1px solid #f1dfae;border-radius:10px;padding:10px 13px;font-size:13px;line-height:1.45;color:#3d3420}'
  '@media (max-width:620px){#overview .step{grid-template-columns:34px 1fr;gap:10px}#overview .sviz{grid-column:1/-1}}</style>')
-ov=('<!--overview-->'+ocss+'<section id="overview"><h2>Overview</h2>'
- '<p class="osub">Four questions on whether hospitals meet their obligations to patients who can\'t pay, each with a simple benchmark. Bars show each group\'s median hospital; the dashed line is the benchmark. Tap a question to see every hospital.</p>'
- f'<div class="legend">{LEG}</div><div class="flow">{"".join(ocards)}</div>'
- '<div class="gap"><b>Not shown yet:</b> medical debt itself (court records, surveys), Lown\'s fair share for 2024, and audited 2024 figures.</div></section><!--/overview-->')
+ov=('<!--overview-->'+ocss+'<div id="overview">'
+ f'<div class="flow">{"".join(ocards)}</div><div class="legend">{LEG}</div></div><!--/overview-->')
 cp=os.path.join(OUT,"charts.html"); ch=open(cp).read()
-if '<!--overview-->' in ch: ch=re.sub(r'<!--overview-->.*?<!--/overview-->', lambda _:ov, ch, flags=re.S)
-else: ch=ch.replace('<section id="q1">', ov+'\n<section id="q1">',1)
+ch=re.sub(r'<!--overview-->.*?<!--/overview-->\n?', '', ch, flags=re.S)
+k=ch.index('<div class="intro">'); e=ch.index('</div>',k)
+ch=ch[:e]+ov+ch[e:]
 open(cp,"w").write(ch); print("charts overview ok")
