@@ -10,13 +10,14 @@ questions follow a patient's path, from who a hospital serves to whether it prov
 
 | # | Question | Measure | Year | Benchmark |
 |---|----------|---------|------|-----------|
-| 1 | Serving their share of Medicaid and uninsured patients? | Proportional Share Index (PSI): share of the city's Medicaid and uninsured inpatient stays ÷ share of the city's beds. 1.0 is a fair share. | 2024 | 1.0, and H+H |
-| 2 | Giving free care to patients who can't pay? | Cost of free and discounted care as a % of operating spending, split into uninsured patients and insured patients' deductibles and copays. | 2024 | H+H |
-| 3 | Denying or stalling financial assistance? | Financial assistance applications denied, left pending or incomplete, as a % of all applications. | 2024 | H+H |
-| 4 | Providing their fair share of care? | Lown Institute fair share: spending on care and services for the community minus the hospital's fair share (the value of its tax exemption), $ millions. Below zero means less care than its fair share. | 2019 | $0, like H+H (public, no tax exemption) |
+| 1 | Serving their share of Medicaid and uninsured patients? | Proportional Share Index (PSI): share of the city's Medicaid and uninsured inpatient stays ÷ share of the city's beds. 1.0 is a fair share. | 2024 | 1.0 or more |
+| 2 | Giving free care to patients who can't pay? | Cost of free and discounted care as a % of operating spending, split into uninsured patients and insured patients' deductibles and copays. | 2024 | 5% or more |
+| 3 | Denying or stalling financial assistance? | Financial assistance applications denied, left pending or incomplete, as a % of all applications. | 2024 | 50% or fewer |
+| 4 | Providing their fair share of care? | Lown Institute fair share: spending on care and services for the community minus the hospital's fair share (the value of its tax exemption), $ millions. Below zero means less care than its fair share. | 2019 | $0 or more |
 
-**Benchmark.** NYC Health + Hospitals (H+H), the city's public system, is the benchmark in every
-chart. Hospitals are colored in three groups, using the DOHMH safety-net hospital list:
+**Benchmarks and order.** Each chart puts the best performers on top and marks a proposed
+benchmark with a dashed line: 1.0, 5%, 50% or fewer, and $0. These are simple estimates for
+discussion, not standards. Hospitals are colored in three groups, using the DOHMH safety-net hospital list:
 
 | Group | Color | Lighter tints (stacked parts) |
 |-------|-------|-------------------------------|

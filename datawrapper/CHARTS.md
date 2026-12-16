@@ -6,10 +6,10 @@ publicly. Each chart carries the note "Draft for discussion, not for distributio
 
 | # | Chart | Link |
 |---|-------|------|
-| 1 | Serving their share of Medicaid and uninsured patients? | https://datawrapper.dwcdn.net/Sthr9/1/ |
-| 2 | Giving free care to patients who can't pay? | https://datawrapper.dwcdn.net/l8mcl/1/ |
-| 3 | Denying or stalling financial assistance? | https://datawrapper.dwcdn.net/8IoC0/2/ |
-| 4 | Providing their fair share of care? | https://datawrapper.dwcdn.net/reeIS/2/ |
+| 1 | Serving their share of Medicaid and uninsured patients? | https://datawrapper.dwcdn.net/Sthr9/2/ |
+| 2 | Giving free care to patients who can't pay? | https://datawrapper.dwcdn.net/l8mcl/2/ |
+| 3 | Denying or stalling financial assistance? | https://datawrapper.dwcdn.net/8IoC0/3/ |
+| 4 | Providing their fair share of care? | https://datawrapper.dwcdn.net/reeIS/3/ |
 
 [`../charts.html`](../charts.html) embeds all four on one page. When a chart is republished,
 Datawrapper may bump the version number in its link (`/1/`, `/2/`, ...); copy the newest link from
@@ -25,7 +25,8 @@ its Publish step into `charts.html` and `build/page3.py`.
 | Totals | Shown after the bars (charts 2 and 3, where a bar has more than one part) |
 | Legend | One entry per column, using the column names |
 | Notes | Year and unit first, then caveats, ending "Draft for discussion, not for distribution." |
-| Benchmark | Every description ends "Benchmark: NYC Health + Hospitals (H+H)." (chart 4: $0, like H+H) |
+| Order | Best performers on top |
+| Benchmark | Dashed 2 px `#2e2e2e` line (Annotate > Highlight range, type Line) plus a bold label "Benchmark: ..." beside it: 1.0, 5%, 50%, $0 |
 
 **Colors.** Each group has one hue; the parts of a stacked bar step from dark to light.
 
@@ -42,49 +43,40 @@ Charts 1 and 4 have one part per group and use the first color.
 
 - **Datawrapper ID:** `Sthr9`
 - **Data:** `chart1_share_of_medicaid_uninsured_2024.csv`, 32 hospitals, highest first
-- **Description:** Each hospital's share of the city's Medicaid and uninsured inpatient stays,
-  divided by its share of the city's beds (the Proportional Share Index). 1.0 is a fair share.
-  Benchmark: NYC Health + Hospitals (H+H).
-- **Notes:** 2024. General acute hospitals in NYC; specialty hospitals excluded. Draft for
-  discussion, not for distribution.
+- **Description:** Share of the city's Medicaid and uninsured inpatient stays ÷ share of its beds. Dashed
+  line: benchmark of 1.0, a fair share.
+- **Notes:** 2024. General hospitals in NYC. Draft for discussion, not for distribution.
 - **Source:** NYS SPARCS 2024 discharges; NY Institutional Cost Reports (beds)
 
 ## 2. Giving free care to patients who can't pay?
 
 - **Datawrapper ID:** `l8mcl`
 - **Data:** `chart2_free_care_2024.csv`, 36 hospitals, highest total first
-- **Description:** Cost of free and discounted care, as a share of the hospital's operating
-  spending. The darker part is care for uninsured patients; the lighter part is help with insured
-  patients' deductibles and copays. Benchmark: NYC Health + Hospitals (H+H).
-- **Notes:** 2024, % of operating expenses. Draft for discussion, not for distribution.
+- **Description:** Cost of free and discounted care, % of operating spending. Darker: uninsured; lighter:
+  insured patients' bills. Dashed line: benchmark of 5%.
+- **Notes:** 2024. Draft for discussion, not for distribution.
 - **Source:** NY Institutional Cost Reports 2024 (Exhibit 49)
 
 ## 3. Denying or stalling financial assistance?
 
 - **Datawrapper ID:** `8IoC0`
-- **Data:** `chart3_aid_denied_pending_incomplete_2024.csv`, 37 hospitals, highest first
-- **Description:** Financial assistance applications denied, pending or incomplete, as a share of
-  all applications. Benchmark: NYC Health + Hospitals (H+H).
-- **Notes:** 2024, % of applications. Pending and incomplete are counted at year end. Hospitals at
-  0% report every application approved; some leave these lines blank, which may reflect how they
-  fill in the form. Draft for discussion, not for distribution.
+- **Data:** `chart3_aid_denied_pending_incomplete_2024.csv`, 37 hospitals, lowest first (best on top)
+- **Description:** Financial assistance applications denied, pending or incomplete, % of all applications.
+  Dashed line: benchmark of 50% or fewer.
+- **Notes:** 2024. Pending and incomplete counted at year end. Some hospitals at 0% may leave these
+  lines blank. Draft for discussion, not for distribution.
 - **Source:** NY Institutional Cost Reports 2024 (Exhibit 50), as filed
 
 ## 4. Providing their fair share of care?
 
 - **Datawrapper ID:** `reeIS`
-- **Data:** `chart4_lown_fair_share_2019.csv`, 21 private nonprofits, furthest below zero first
+- **Data:** `chart4_lown_fair_share_2019.csv`, 21 private nonprofits, highest first (best on top)
 - **Layout:** values below zero run left of the $0 line, so the bars diverge around $0.
   Value labels off, totals shown after the bars.
-- **Description:** The Lown Institute's fair share: what a nonprofit hospital spends on care and
-  services for its community, minus its fair share (the value of its tax exemption), in millions
-  of dollars. Below zero means less care than its fair share. Benchmark: $0, like NYC Health +
-  Hospitals (H+H), which is public and has no tax exemption.
-- **Notes:** 2019, $ millions. Lown scores private nonprofits only. Spending counts financial
-  assistance at cost, community health programs, subsidized services, cash gifts and community
-  building; it leaves out Medicaid shortfall, research and teaching. Tax exemption counts federal,
-  state and local taxes, tax-exempt bonds and donations. Mount Sinai West and Morningside was
-  Mount Sinai St. Luke's and Roosevelt in 2019. Draft for discussion, not for distribution.
+- **Description:** Spending on community care minus the value of the tax exemption (Lown Institute fair
+  share), $ millions. Below zero means less care than its fair share. Dashed line: benchmark of $0.
+- **Notes:** 2019. Lown scores private nonprofits only, so public NYC Health + Hospitals is not shown.
+  Draft for discussion, not for distribution. (Lown's definitions are in `docs/METHODS.md`.)
 - **Source:** Lown Institute, "Are NYC hospitals earning their tax breaks?" (Nov 2022), 2019 data,
   reproduced as published
 
@@ -99,4 +91,5 @@ dropped on Dec 16, 2026 because it read as confusing. It is no longer linked fro
 2. Chart type: Stacked Bars.
 3. Refine: number format `0.0`; turn totals on and place them after the bars; customize colors
    with the table above.
-4. Annotate: copy the title, description, notes and source from this file.
+4. Annotate: copy the title, description, notes and source from this file, then add the
+   benchmark line and label (see Shared settings).

@@ -57,11 +57,11 @@ write("chart2_free_care_2024.csv",
       *wide(r, [("uninsured_pct", "uninsured"), ("insured_pct", "insured copays")], one_decimal))
 
 # 3. Financial aid applications: denied + pending + incomplete, stacked.
-r = sorted(read("3_financial_aid_denied_pending_incomplete_2024.csv"), key=lambda x: -float(x["not_approved_pct"]))
+r = sorted(read("3_financial_aid_denied_pending_incomplete_2024.csv"), key=lambda x: (float(x["not_approved_pct"]), -float(x.get("applications") or 0)))
 write("chart3_aid_denied_pending_incomplete_2024.csv",
       *wide(r, [("denied_pct", "denied"), ("pending_pct", "pending"), ("incomplete_pct", "incomplete")]))
 
 # 4. Lown fair share: diverging bars around $0. H+H is public, so Lown does not score it.
-r = sorted(read("4_lown_fair_share_spending_2019.csv"), key=lambda x: float(x["fair_share_musd"]))
+r = sorted(read("4_lown_fair_share_spending_2019.csv"), key=lambda x: -float(x["fair_share_musd"]))
 write("chart4_lown_fair_share_2019.csv", ["Hospital", "Other safety net", "Not safety net"],
       [[x["hospital"]] + [one_decimal(x["fair_share_musd"]) if x["group"] == g else "" for g in ("Other safety net", "Not safety net")] for x in r])

@@ -8,7 +8,7 @@ when reading it. Code references point to `build/build3.py`.
 - **Unit.** One row per NYS operating certificate (`opcert`) in the five boroughs. A certificate
   can cover more than one campus, and the cost report is filed for the whole certificate.
 - **Groups.** From the DOHMH safety-net hospital list:
-  - *NYC Health + Hospitals* (11 certificates): the public system and the benchmark.
+  - *NYC Health + Hospitals* (11 certificates): the public system.
   - *Other safety net* (17): on the list, not H+H.
   - *Not safety net*: everything else.
 - **Mixed certificates.** Five "not safety net" certificates include a campus that is on the
@@ -92,8 +92,8 @@ Fair share = spending on care and services for the community − value of tax ex
 - **Source:** Lown Institute, "Are NYC hospitals earning their tax breaks?" (November 2022),
   2019 data from IRS Form 990 Schedule H and Lown's tax estimates. The figures are reproduced
   as published, not recalculated. They are typed in `build/lown_nyc_2019.py`.
-- **Who is scored:** private nonprofits only. H+H is public and has no tax exemption, so the
-  benchmark is $0.
+- **Who is scored:** private nonprofits only. H+H is public and has no tax exemption, so it
+  is not scored. The proposed benchmark is $0 (at least a fair share).
 - **What Lown counts:**
   - *Community investment:* financial assistance at cost, community health programs,
     subsidized services, cash gifts and community building. It leaves out Medicaid shortfall,
