@@ -30,6 +30,7 @@ discussion, not standards. Hospitals are colored in three groups, using the DOHM
 ```
 index.html                  The dashboard as one printable page (5 pages: lead-in + one per question)
 charts.html                 One web page that embeds the four published Datawrapper charts
+methods.html                Methods tab: strengths, limitations and data opportunities for each question
 data/                       One tidy file per question, plus hospital groups and raw cost report values
 datawrapper/                The exact files behind the four Datawrapper charts, and the chart specs
   CHARTS.md                 Titles, descriptions, notes, sources and colors for each chart
