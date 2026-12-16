@@ -11,15 +11,17 @@ def short(n): return n.replace("(NYC H+H)","(H+H)")+(" †" if n in MIX else "")
 def pct(v):
     if v is None: return ""
     if v==0: return "0%"
-    if v<0.1: return "<0.1%"
-    if v<10: return f"{v:.1f}%"
+    if v<0.5: return "<1%"
     return f"{v:.0f}%"
 def kround(n):
     if n<1000: return f"{n:,}"
-    if n<10000: return f"{n/1000:.1f}K"
+    if n<10000: return f"{n:,}"
     if n<1_000_000: return f"{n/1000:.0f}K"
     return f"{n/1e6:.1f}M"
 def usd(v): return f"${v:.2f}"
+def dm(v):
+    sg="+" if v>=0 else "−"; a=abs(v)
+    return f"{sg}<$1M" if 0<a<0.5 else f"{sg}${a:.0f}M"
 def big(v): return f"${v/1e9:.1f}B" if v>=1e9 else f"${v/1e6:.0f}M"
 
 def chart(rows, segs, label_fn, maxv, tickfmt, ref=None, ref_label="", VW=70, extra_fn=None, ticks=5, avail=540):
@@ -72,7 +74,7 @@ def seglegend(names): return ''.join(f'<span class="lt"><i style="background:{CO
 GROUPNOTE="Groups: DOHMH safety-net hospital list. † One certificate covers several campuses; grouped by its main campus."
 
 # Published Datawrapper versions of each chart (see datawrapper/CHARTS.md)
-DW={1:'8IoC0/7',2:'l8mcl/2',3:'Sthr9/5',4:'reeIS/6'}
+DW={1:'8IoC0/8',2:'l8mcl/3',3:'Sthr9/6',4:'reeIS/7'}
 
 def page(pno, num, title, sub, tiles_html, legend, chart_svg, notes, source):
     return (f'<section class="page" id="m{num}">'
@@ -95,9 +97,9 @@ def minilown():
     W=250; z=125; sc=100/60; rows=[]
     for i,(g,v) in enumerate((("sn",S["lown_sn_med"]),("other",S["lown_other_med"]))):
         y=24+i*22; w=max(2,abs(v)*sc); x=z if v>=0 else z-w
-        lab=f'{"+" if v>=0 else "−"}${abs(v):.0f}M'
+        lab=dm(v)
         tx=z+w+5 if v>=0 else z-w-5; anc="start" if v>=0 else "end"
-        rows.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="14" rx="3" fill="{COL[g][0]}"/><text x="{tx:.1f}" y="{y+11}" class="mv" text-anchor="{anc}">{lab}</text>')
+        rows.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="14" rx="3" fill="{COL[g][0]}"/><text x="{tx:.1f}" y="{y+11}" class="mv" text-anchor="{anc}">{E(lab)}</text>')
     return (f'<svg viewBox="0 0 {W} 80" width="{W}" height="80" class="mini" role="img" aria-label="Group medians against the benchmark">'
             f'<line x1="{z}" y1="14" x2="{z}" y2="74" class="ref"/><text x="{z}" y="10" class="mb" text-anchor="middle">Benchmark $0</text>{"".join(rows)}</svg>')
 
@@ -111,16 +113,16 @@ def dchart(rows, f, lo, hi, step, avail=540):
         s.append(f'<text x="{X(v):.1f}" y="{top-9}" class="tick" text-anchor="middle">{"−" if v<0 else ("+" if v>0 else "")}${abs(v):.0f}M</text>'); v+=step
     for i,r in enumerate(rows):
         y=top+i*bh; cy=y+bh/2; g=r["g"]; val=r[f]
-        lab=f'{"+" if val>=0 else "−"}${abs(val):.0f}M' if abs(val)>=1 else f'{"+" if val>=0 else "−"}${abs(val):.1f}M'
-        s.append(f'<g class="row {g}" data-key="{E(r["opcert"])}"><title>{E(r["hospital"])} ({GL[g]}): {lab}</title>')
+        lab=dm(val)
+        s.append(f'<g class="row {g}" data-key="{E(r["opcert"])}"><title>{E(r["hospital"])} ({GL[g]}): {E(lab)}</title>')
         s.append(f'<rect x="0" y="{y:.1f}" width="{W}" height="{bh:.1f}" class="hit{" alt" if i%2 else ""}"/>')
         s.append(f'<circle cx="{LW-8}" cy="{cy:.1f}" r="3.5" fill="{COL[g][0]}"/>')
         s.append(f'<text x="{LW-16}" y="{cy+4:.1f}" class="name" text-anchor="end">{E(short(r["hospital"]))}</text>')
         x0=X(0); x1=X(max(lo,min(hi,val))); xa,xb=min(x0,x1),max(x0,x1)
         s.append(f'<rect x="{xa:.1f}" y="{cy-bar/2:.1f}" width="{max(xb-xa,1.5):.1f}" height="{bar:.1f}" rx="3" fill="{COL[g][0]}" class="bar s0"/>')
-        if val<0 and xa-6-7*len(lab)<LW: s.append(f'<text x="{xa+6:.1f}" y="{cy+4:.1f}" class="val" fill="#fff" style="fill:#fff">{lab}</text></g>')
-        elif val<0: s.append(f'<text x="{xa-6:.1f}" y="{cy+4:.1f}" class="val" text-anchor="end">{lab}</text></g>')
-        else: s.append(f'<text x="{xb+6:.1f}" y="{cy+4:.1f}" class="val">{lab}</text></g>')
+        if val<0 and xa-6-7*len(lab)<LW: s.append(f'<text x="{xa+6:.1f}" y="{cy+4:.1f}" class="val" fill="#fff" style="fill:#fff">{E(lab)}</text></g>')
+        elif val<0: s.append(f'<text x="{xa-6:.1f}" y="{cy+4:.1f}" class="val" text-anchor="end">{E(lab)}</text></g>')
+        else: s.append(f'<text x="{xb+6:.1f}" y="{cy+4:.1f}" class="val">{E(lab)}</text></g>')
     s.append(f'<line x1="{X(0):.1f}" y1="{top-4}" x2="{X(0):.1f}" y2="{top+n*bh+4:.1f}" class="ref"/>')
     s.append(f'<text x="{X(0):.1f}" y="{top+n*bh+19:.1f}" class="medlab" text-anchor="middle">Benchmark: $0</text>')
     s.append('</svg>'); return "\n".join(s)
@@ -128,7 +130,7 @@ def dchart(rows, f, lo, hi, step, avail=540):
 def lowntiles():
     t=[btile(4)]
     for g,k in (("sn","lown_sn_med"),("other","lown_other_med")):
-        v=S[k]; t.append(gtile(4,g,v,lambda v:f'{"+" if v>=0 else "−"}${abs(v):.0f}M'))
+        v=S[k]; t.append(gtile(4,g,v,dm))
     t.append('<div class="tile hh"><div class="tl">NYC Health + Hospitals</div><div class="tv">n/a</div><div class="tn">public, so not scored</div></div>')
     return '<div class="tiles">'+"".join(t)+'</div>'
 
@@ -163,7 +165,7 @@ k1,n1=short_of(3,m1,"psi"); k2,n2=short_of(2,m2,"pct"); k3,n3=short_of(1,m4,"not
 steps=[
  (1,Q[1],M[1],f'{k3} of {n3} hospitals fall short',minibars(1,"notapp",pct,30)),
  (2,Q[2],M[2],f'{k2} of {n2} hospitals fall short; all {sum(1 for r in m2 if r["g"]=="hh")} public hospitals meet it',minibars(2,"unins",pct,14)),
- (3,Q[3],M[3],f'{k1} of {n1} general hospitals fall short',minibars(3,"psi",lambda v:f"{v:.2f}",2.0)),
+ (3,Q[3],M[3],f'{k1} of {n1} general hospitals fall short',minibars(3,"psi",lambda v:f"{v:.1f}",2.0)),
  (4,Q[4],M[4],f'{k4} of {n4} nonprofits fall short, ${-S["lown_deficit_total"]:.0f}M combined',minilown()),
 ]
 cards=[]
@@ -178,9 +180,9 @@ lead=(f'<section class="page lead" id="m0"><header class="band"><span>NYC Hospit
  '<div class="gap"><b>Not shown yet:</b> medical debt itself (court records, surveys) and audited 2024 figures.</div>'
  '<div class="foot"><p class="src">Sources: NY Institutional Cost Reports 2024 as filed, not yet audited; SPARCS 2024; Lown Institute, 2023 data (2026 report). '+E(SRC)+' Benchmarks are proposed for discussion.</p></div></section>')
 
-c1=chart(m1,["psi"],lambda r:f'{r["psi"]:.2f}',2.0,lambda v:f"{v:.1f}",ref=1.0,ref_label="Benchmark: 1.0",avail=470)
+c1=chart(m1,["psi"],lambda r:f'{r["psi"]:.1f}',2.0,lambda v:f"{v:.1f}",ref=1.0,ref_label="Benchmark: 1.0",avail=470)
 p1=page(4,3,Q[3], M[3]+" 2024. Benchmark 1.0, a fair share.</p><p class=\"sub why\">"+W3+"",
- tiles(3,"psi",lambda v:f"{v:.2f}"),LEG,c1,
+ tiles(3,"psi",lambda v:f"{v:.1f}"),LEG,c1,
  "Proportional Share Index: Medicaid and self-pay (uninsured) discharges. Specialty hospitals left out: "+", ".join(d["spec1"])+". Not in SPARCS: "+", ".join(d["miss1"])+".",
  "Sources: SPARCS 2024; NY Institutional Cost Report 2024 (beds). Method: Maru et al., Health Affairs Scholar 2025.")
 

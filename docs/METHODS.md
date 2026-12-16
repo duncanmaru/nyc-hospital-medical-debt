@@ -65,7 +65,7 @@ Free care % = (Exhibit 49 line 123, column 1 uninsured + column 2 insured) ÷ to
     (class 4805), column 2 is insured patients' deductibles and copays (class 4806).
   - Total operating expenses from the same report (Exhibit 26, class 308 line 25). For all 40
     NYC filers in 2024 it equals total operating expenses on the statement of revenue and
-    expenses (class 285 line 6), $69.9 billion citywide.
+    expenses (class 285 line 6), about $70 billion citywide.
   - Query: `sql/1_icr_by_hospital_2024_reported_2022_audited.sql`.
 - **Benchmark:** 5% or more.
 - **Valued at cost**, not charges.
@@ -104,9 +104,9 @@ PSI = (hospital's Medicaid + self-pay discharges ÷ NYC total Medicaid + self-pa
 ## 4. Providing care worth at least their tax break? (2023)
 
 **Why it matters:** Nonprofit hospitals get their tax break in return for caring for their community,
-starting with patients who can't pay. The two furthest below $0, NYU Langone (−$293.9M) and
-NewYork-Presbyterian (−$248.4M), fall short by over $540M together, and both have a PSI below 1.0
-in 2024 (0.78 and 0.70). The two measures come from different years (2023 and 2024).
+starting with patients who can't pay. The two furthest below $0, NYU Langone (−$294M) and
+NewYork-Presbyterian (−$248M), fall short by over $540M together, and both have a PSI below 1.0
+in 2024 (0.8 and 0.7). The two measures come from different years (2023 and 2024).
 
 ```
 Fair share = spending on care and services for the community − value of tax exemption
@@ -135,7 +135,7 @@ Fair share = spending on care and services for the community − value of tax ex
 - **Earlier data:** this chart used Lown's NYC analysis of 2019 data ("Are NYC hospitals earning
   their tax breaks?", November 2022, 21 hospitals) until Dec 16, 2026. That version is in the git
   history and `build/lown_nyc_2019.py`.
-- **Chart 4 file:** values are rounded to one decimal. Mount Sinai Hospital's −$0.23M shows as −0.2.
+- **Chart 4 file:** values are rounded to one decimal; the charts show whole millions. Mount Sinai Hospital is −$0.23M, which the charts show as −<$1M.
 
 ## Data status
 

@@ -6,10 +6,10 @@ publicly. Each chart carries the note "Draft for discussion, not for distributio
 
 | # | Chart | Link |
 |---|-------|------|
-| 1 | Denying or stalling financial assistance? | https://datawrapper.dwcdn.net/8IoC0/7/ |
-| 2 | Giving free care to patients who can't pay? | https://datawrapper.dwcdn.net/l8mcl/2/ |
-| 3 | Treating their share of patients who can't pay? | https://datawrapper.dwcdn.net/Sthr9/5/ |
-| 4 | Providing care worth at least their tax break? | https://datawrapper.dwcdn.net/reeIS/6/ |
+| 1 | Denying or stalling financial assistance? | https://datawrapper.dwcdn.net/8IoC0/8/ |
+| 2 | Giving free care to patients who can't pay? | https://datawrapper.dwcdn.net/l8mcl/3/ |
+| 3 | Treating their share of patients who can't pay? | https://datawrapper.dwcdn.net/Sthr9/6/ |
+| 4 | Providing care worth at least their tax break? | https://datawrapper.dwcdn.net/reeIS/7/ |
 
 [`../charts.html`](../charts.html) embeds all four on one page. When a chart is republished,
 Datawrapper may bump the version number in its link (`/1/`, `/2/`, ...); copy the newest link from
@@ -21,7 +21,7 @@ its Publish step into `charts.html` and `build/page3.py`.
 |---------|-------|
 | Chart type | Stacked bars (Datawrapper "Stacked Bars") |
 | Width | 600 px |
-| Number format | `0.0` (the PSI chart shows two decimals, as in the data) |
+| Number format | `0` (whole numbers); the PSI chart uses `0.0` (one decimal) |
 | Totals | Shown after the bars (free care and financial assistance charts, where a bar has more than one part) |
 | Legend | One entry per column, using the column names |
 | Notes | Year and unit first, then caveats, ending "Draft for discussion, not for distribution." |
@@ -91,7 +91,7 @@ dropped on Dec 16, 2026 because it read as confusing. It is no longer linked fro
 
 1. In Datawrapper, create a chart and paste the CSV (or link it to the raw file on GitHub).
 2. Chart type: Stacked Bars.
-3. Refine: number format `0.0`; turn totals on and place them after the bars; customize colors
+3. Refine: number format `0` (`0.0` for the PSI chart); turn totals on and place them after the bars; customize colors
    with the table above.
 4. Annotate: copy the title, description, notes and source from this file, then add the
    benchmark line and label (see Shared settings).
