@@ -71,17 +71,16 @@ The PSI and Lown charts have one part per group and use the first color.
 ## 4. Providing care worth at least their tax break?
 
 - **Datawrapper ID:** `reeIS`
-- **Data:** `chart4_lown_fair_share_2019.csv`, 21 private nonprofits, highest first (best on top)
+- **Data:** `chart4_lown_fair_share_2023.csv`, 26 private nonprofits, highest first (best on top)
 - **Layout:** values below zero run left of the $0 line, so the bars diverge around $0.
   Value labels off, totals shown after the bars.
 - **Description:** Nonprofit hospitals get their tax break in return for caring for their community, starting
   with patients who can't pay. Spending on care and services for the community minus the value of the tax exemption
   (Lown Institute fair share), $ millions. Below zero means less than the tax break is worth.
   Dashed line: benchmark of $0.
-- **Notes:** 2019. Lown scores private nonprofits only, so public NYC Health + Hospitals is not shown.
+- **Notes:** 2023 (Lown's 2026 report). Lown scores private nonprofits only, so public NYC Health + Hospitals is not shown.
   Draft for discussion, not for distribution. (Lown's definitions are in `docs/METHODS.md`.)
-- **Source:** Lown Institute, "Are NYC hospitals earning their tax breaks?" (Nov 2022), 2019 data,
-  reproduced as published
+- **Source:** Lown Institute, Fair Share Spending 2026 (2023 data), reproduced as published
 
 ## Dropped chart
 

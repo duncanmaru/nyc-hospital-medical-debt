@@ -3,7 +3,8 @@ import csv, json, statistics, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icr_raw import ROWS, NAMES
 from v2_raw import SPARCS, ICR
-from lown_nyc_2019 import LOWN, BD
+from lown_nyc_2019 import BD
+from lown_nyc_2026 import LOWN
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(OUT, "data"); os.makedirs(D, exist_ok=True)
 cols = ["opcert","year","basis","cc_unins","cc_ins","cc_total","opex","mcaid_dc","total_dc","applied","approved","denied","pending","incomplete"]
@@ -68,11 +69,12 @@ for o,r in cur.items():
 m4.sort(key=lambda x:(-x["not_approved_pct"], -x["applications"]))
 tot_a=sum(x["applications"] for x in m4); tot_ap=sum(x["approved"] for x in m4)
 
-# 5. Lown Institute fair share spending, 2019 data (published NYC analysis, Nov 2022). Private nonprofits only.
+# 5. Lown Institute fair share spending, Fair Share Spending 2026 (FYE 2023 data). Private nonprofits only.
 m5=[]
-for name,g,o,mixed,tax,ci,fs in LOWN:
-    m5.append(dict(opcert=o or "", hospital=NAMES.get(o,name) if o else name, lown_name=name, group=GROUP_LABEL[g], g=g,
-        fair_share_musd=fs, tax_exemption_musd=tax, community_investment_musd=ci))
+for name,g,o,tax,ci,fs in LOWN:
+    assert group(o)==g, (name,group(o),g)
+    m5.append(dict(opcert=o, hospital=NAMES[o], lown_name=name, group=GROUP_LABEL[g], g=g,
+        fair_share_musd=round(fs,1), tax_exemption_musd=round(tax,1), community_investment_musd=round(ci,1)))
 m5.sort(key=lambda x:x["fair_share_musd"])
 ex5=[]
 
@@ -85,7 +87,7 @@ for old in os.listdir(D):
 write("1_proportional_share_index_2024.csv", m1)
 write("2_free_care_share_of_operating_expenses_2024.csv", m2)
 write("3_financial_aid_denied_pending_incomplete_2024.csv", m4)
-write("4_lown_fair_share_spending_2019.csv", m5)
+write("4_lown_fair_share_spending_2023.csv", m5)
 with open(os.path.join(D,"hospital_groups.csv"),"w",newline="") as f:
     w=csv.writer(f); w.writerow(["opcert","hospital","group","specialty","note"])
     for o in sorted(NAMES, key=lambda k:NAMES[k]):

@@ -23,7 +23,7 @@ questions ask whether each hospital meets its obligations to patients who can't 
 | 1 | Denying or stalling financial assistance? | Financial assistance applications denied, left pending or incomplete, as a % of all applications. | 2024 | 50% or fewer |
 | 2 | Giving free care to patients who can't pay? | Cost of free and discounted care as a % of operating spending, split into uninsured patients and insured patients' deductibles and copays. | 2024 | 5% or more |
 | 3 | Treating their share of patients who can't pay? | Proportional Share Index (PSI): share of the city's Medicaid and uninsured inpatient stays ÷ share of the city's beds. 1.0 is a fair share. | 2024 | 1.0 or more |
-| 4 | Providing care worth at least their tax break? | Lown Institute fair share: spending on care and services for the community minus the hospital's fair share (the value of its tax exemption), $ millions. Below zero means less than the tax break is worth. | 2019 | $0 or more |
+| 4 | Providing care worth at least their tax break? | Lown Institute fair share: spending on care and services for the community minus the hospital's fair share (the value of its tax exemption), $ millions. Below zero means less than the tax break is worth. | 2023 | $0 or more |
 
 **Benchmarks and order.** Each chart puts the best performers on top and marks a proposed
 benchmark with a dashed line: 50% or fewer, 5%, 1.0, and $0. These are simple estimates for
@@ -71,7 +71,7 @@ python build/datawrapper_csvs.py  # datawrapper/chart*.csv
 ```
 
 The source numbers are copied into `build/icr_raw.py`, `build/v2_raw.py` and
-`build/lown_nyc_2019.py` from query results, so the build runs without a database. To refresh
+`build/lown_nyc_2026.py` (Lown figures, read from Lown's public table), so the build runs without a database. To refresh
 them, run the queries in `sql/` against the "health" database in GrayTrail (NY Institutional
 Cost Reports and SPARCS) and update those three files.
 
@@ -81,15 +81,15 @@ Cost Reports and SPARCS) and update those three files.
   of charity care), Exhibit 50 (Patient Financial Aid Report), operating expenses
   and bed counts. 2022 audited values are kept in `data/` for comparison.
 - **SPARCS 2024** inpatient discharges in the five boroughs, by primary payer.
-- **Lown Institute**, "[Are NYC hospitals earning their tax breaks?](https://lowninstitute.org/projects/are-nyc-hospitals-earning-their-tax-breaks/)"
-  (November 2022), 2019 data, reproduced as published.
+- **Lown Institute**, "[Fair Share Spending, 2026](https://lownhospitalsindex.org/hospital-fair-share-spending-2026/)",
+  fiscal year 2023 data, reproduced as published from its hospital table.
 - **PSI method**: Maru et al., "Measuring equitable care in multi-hospital markets," *Health
   Affairs Scholar*, 2025.
 
 ## What these four can't show yet
 
 - Medical debt itself, which needs court records and surveys.
-- Lown's fair share for 2024, and state indigent care pool money next to the free care it pays for.
+- State indigent care pool money next to the free care it pays for.
 - Audited 2024 figures, and proof that hospitals fill in the cost report the same way.
 
 See [`docs/METHODS.md`](docs/METHODS.md) for the caveats on each question, and the

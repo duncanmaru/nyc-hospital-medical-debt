@@ -101,8 +101,8 @@ def minilown():
     return (f'<svg viewBox="0 0 {W} 80" width="{W}" height="80" class="mini" role="img" aria-label="Group medians against the benchmark">'
             f'<line x1="{z}" y1="14" x2="{z}" y2="74" class="ref"/><text x="{z}" y="10" class="mb" text-anchor="middle">Benchmark $0</text>{"".join(rows)}</svg>')
 
-def dchart(rows, f, lo, hi, step):
-    n=len(rows); W=720; LW=250; RW=60; PW=W-LW-RW; top=22; bh=min(20,540/n); bar=max(8,bh*0.66); H=int(top+n*bh+30)
+def dchart(rows, f, lo, hi, step, avail=540):
+    n=len(rows); W=720; LW=250; RW=60; PW=W-LW-RW; top=22; bh=min(20,avail/n); bar=max(8,bh*0.66); H=int(top+n*bh+30)
     X=lambda v: LW+PW*(v-lo)/(hi-lo)
     s=[f'<svg class="chart" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img">']
     v=lo
@@ -144,7 +144,7 @@ NOTE="Over 750,000 New Yorkers, about 1 in 8 adults, carry medical debt. Under H
 SRC='Medical debt: NYC Health Department, JAMA Network Open 2026. Coverage loss: NYS Comptroller, Dec 2025.'
 W1="<b>Why it matters:</b> New York law already requires hospitals to offer financial assistance. Debt still builds when hospitals don't screen patients and bill people who qualify."
 W3='<b>Why it matters:</b> Medicaid prevents medical debt. Uninsured NYC adults are nearly 3 times as likely as adults with public coverage to owe over $500 in medical bills (NYC Health Department, JAMA Network Open 2026). A hospital that treats its share of Medicaid and uninsured patients, and helps them enroll, prevents that debt.'
-W4="<b>Why it matters:</b> Nonprofit hospitals get their tax break in return for caring for their community, starting with patients who can't pay. Of the six furthest below $0, the five with data also treat less than their share of Medicaid and uninsured patients (question 3)."
+W4="<b>Why it matters:</b> Nonprofit hospitals get their tax break in return for caring for their community, starting with patients who can't pay. The two furthest below $0, NYU Langone and NewYork-Presbyterian, fall short by over $540M together, and both treat less than their share of Medicaid and uninsured patients (question 3)."
 # ---------- metric pages ----------
 m1,m2,m4,m5=d["m1"],d["m2"],d["m4"],d["m5"]
 m1=sorted(m1,key=lambda r:-r["psi"]); m2=sorted(m2,key=lambda r:-r["pct"])
@@ -174,8 +174,8 @@ lead=(f'<section class="page lead" id="m0"><header class="band"><span>NYC Hospit
  '<p class="note">'+E(NOTE)+'</p>'
  '<p class="sub">Four questions on whether hospitals meet their obligations to patients who can\'t pay, each with a simple benchmark. Bars show each group\'s median hospital; the dashed line is the benchmark.</p>'
  f'<div class="legend">{LEG}</div><div class="flow">{"".join(cards)}</div>'
- '<div class="gap"><b>Not shown yet:</b> medical debt itself (court records, surveys), Lown\'s fair share for 2024, and audited 2024 figures.</div>'
- '<div class="foot"><p class="src">Sources: NY Institutional Cost Reports 2024 as filed, not yet audited; SPARCS 2024; Lown Institute, 2019 data. '+E(SRC)+' Benchmarks are proposed for discussion.</p></div></section>')
+ '<div class="gap"><b>Not shown yet:</b> medical debt itself (court records, surveys) and audited 2024 figures.</div>'
+ '<div class="foot"><p class="src">Sources: NY Institutional Cost Reports 2024 as filed, not yet audited; SPARCS 2024; Lown Institute, 2023 data (2026 report). '+E(SRC)+' Benchmarks are proposed for discussion.</p></div></section>')
 
 c1=chart(m1,["psi"],lambda r:f'{r["psi"]:.2f}',2.0,lambda v:f"{v:.1f}",ref=1.0,ref_label="Benchmark: 1.0",avail=470)
 p1=page(4,3,Q[3], M[3]+" 2024. Benchmark 1.0, a fair share.</p><p class=\"sub why\">"+W3+"",
@@ -196,11 +196,11 @@ p3=page(2,1,Q[1], M[1]+" 2024. Benchmark 50% or fewer. Grey figure: applications
  "Not shown: NYC Health + Hospitals; hospitals that reported nothing denied, pending or incomplete ("+", ".join(nodata4)+"); and those not in the 2024 filing ("+", ".join(x for x in d["miss4"] if "H+H" not in x)+"). Pending and incomplete counted at year end.",
  "Source: NY Institutional Cost Report 2024 as filed, Exhibit 50.")
 
-c5=dchart(m5,"fair_share_musd",-500,100,100)
-p4=page(5,4,Q[4], M[4]+" 2019. Benchmark $0.</p><p class=\"sub why\">"+W4+"",
+c5=dchart(m5,"fair_share_musd",-300,200,100,avail=470)
+p4=page(5,4,Q[4], M[4]+" 2023. Benchmark $0.</p><p class=\"sub why\">"+W4+"",
  lowntiles(),LEG,c5,
- "Private nonprofits only. Counts financial assistance, community programs and subsidized services, not Medicaid shortfall, research or teaching. Mount Sinai West and Morningside was St. Luke's and Roosevelt in 2019.",
- "Source: Lown Institute (Nov 2022), 2019 data, reproduced as published.")
+ "Private nonprofits only. Counts financial assistance, community programs and subsidized services, not Medicaid shortfall, research or teaching. Lown does not list NYP Brooklyn Methodist separately.",
+ "Source: Lown Institute, Fair Share Spending 2026 (2023 data), reproduced as published.")
 
 opts="".join(f'<option value="{E(k)}">{E(v)}</option>' for k,v in sorted(d["name_by_opcert"].items(), key=lambda kv: kv[1]))
 css=open(os.path.join(B,"style3.css")).read()

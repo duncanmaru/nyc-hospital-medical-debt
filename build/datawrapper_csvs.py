@@ -65,6 +65,6 @@ h, rows = wide(r, [("denied_pct", "denied"), ("pending_pct", "pending"), ("incom
 write("chart3_aid_denied_pending_incomplete_2024.csv", [h[0]] + h[4:], [x[:1] + x[4:] for x in rows])
 
 # 4. Lown fair share: diverging bars around $0. H+H is public, so Lown does not score it.
-r = sorted(read("4_lown_fair_share_spending_2019.csv"), key=lambda x: -float(x["fair_share_musd"]))
-write("chart4_lown_fair_share_2019.csv", ["Hospital", "Other safety net", "Not safety net"],
+r = sorted(read("4_lown_fair_share_spending_2023.csv"), key=lambda x: -float(x["fair_share_musd"]))
+write("chart4_lown_fair_share_2023.csv", ["Hospital", "Other safety net", "Not safety net"],
       [[x["hospital"]] + [one_decimal(x["fair_share_musd"]) if x["group"] == g else "" for g in ("Other safety net", "Not safety net")] for x in r])

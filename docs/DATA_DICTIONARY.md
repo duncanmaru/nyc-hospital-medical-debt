@@ -8,7 +8,7 @@ Percentages are 0 to 100.
 
 | Column | Meaning |
 |--------|---------|
-| `opcert` | NYS operating certificate number. One row per certificate; a certificate can cover several campuses. Blank for one Lown hospital (NYP Brooklyn Methodist) whose 2019 entry is not matched to a 2024 certificate. |
+| `opcert` | NYS operating certificate number. One row per certificate; a certificate can cover several campuses. |
 | `hospital` | Display name used in the charts. |
 | `group` | `NYC Health + Hospitals`, `Other safety net` or `Not safety net` (see `docs/METHODS.md`). |
 
@@ -45,11 +45,11 @@ Percentages are 0 to 100.
 | `not_broken_out_pct` | Not approved but not filed as denied, pending or incomplete. 0 for every hospital in 2024. |
 | `applications`, `approved`, `denied`, `pending`, `incomplete` | Counts from Exhibit 50, all-county total. Blank = line left blank in the filing. |
 
-## `data/4_lown_fair_share_spending_2019.csv` — question 4 (21)
+## `data/4_lown_fair_share_spending_2023.csv` — question 4 (26)
 
 | Column | Meaning |
 |--------|---------|
-| `lown_name` | Hospital name as Lown published it. |
+| `lown_name` | Hospital name as Lown lists it in its 2026 table. |
 | `fair_share_musd` | Community investment − tax exemption value, $ millions. Negative = less care than its fair share. |
 | `tax_exemption_musd` | Lown's estimate of the value of the tax exemption, $ millions. |
 | `community_investment_musd` | Lown's community investment, $ millions. |
@@ -85,4 +85,4 @@ legend labels.
 | `chart1_share_of_medicaid_uninsured_2024.csv` | PSI, one column per group |
 | `chart2_free_care_2024.csv` | `uninsured` and `insured copays` per group, % of operating spending, 1 decimal |
 | `chart3_aid_denied_pending_incomplete_2024.csv` | `denied`, `pending` and `incomplete` per group, % of applications |
-| `chart4_lown_fair_share_2019.csv` | Fair share in $ millions, `Other safety net` and `Not safety net` (H+H is not scored), 1 decimal |
+| `chart4_lown_fair_share_2023.csv` | Fair share in $ millions, `Other safety net` and `Not safety net` (H+H is not scored), 1 decimal |

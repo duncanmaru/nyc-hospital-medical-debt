@@ -101,33 +101,41 @@ PSI = (hospital's Medicaid + self-pay discharges ÷ NYC total Medicaid + self-pa
 - **Method:** Maru et al., "Measuring equitable care in multi-hospital markets," *Health Affairs
   Scholar*, 2025.
 
-## 4. Providing care worth at least their tax break? (2019)
+## 4. Providing care worth at least their tax break? (2023)
 
 **Why it matters:** Nonprofit hospitals get their tax break in return for caring for their community,
-starting with patients who can't pay. Of the six furthest below $0, the five with PSI data (NewYork-Presbyterian,
-NYU Langone, Mount Sinai Hospital, Staten Island University, Mount Sinai West and Morningside) also have a
-PSI below 1.0 in 2024. NYP Brooklyn Methodist has no PSI because its 2019 Lown entry is not matched to a
-2024 operating certificate. The two measures come from different years (2019 and 2024).
+starting with patients who can't pay. The two furthest below $0, NYU Langone (−$293.9M) and
+NewYork-Presbyterian (−$248.4M), fall short by over $540M together, and both have a PSI below 1.0
+in 2024 (0.78 and 0.70). The two measures come from different years (2023 and 2024).
 
 ```
 Fair share = spending on care and services for the community − value of tax exemption
              ($ millions; below zero means less care than its fair share)
 ```
 
-- **Source:** Lown Institute, "Are NYC hospitals earning their tax breaks?" (November 2022),
-  2019 data from IRS Form 990 Schedule H and Lown's tax estimates. The figures are reproduced
-  as published, not recalculated. They are typed in `build/lown_nyc_2019.py`.
-- **Who is scored:** private nonprofits only. H+H is public and has no tax exemption, so it
-  is not scored. The proposed benchmark is $0 (at least a fair share).
+- **Source:** Lown Institute, [Fair Share Spending, 2026](https://lownhospitalsindex.org/hospital-fair-share-spending-2026/),
+  fiscal year 2023 data from IRS Form 990 Schedule H, Medicare cost reports and local property
+  assessments. The figures are reproduced as published in Lown's hospital table (read Dec 16, 2026),
+  not recalculated. They are typed in `build/lown_nyc_2026.py`.
+- **Who is scored:** every NYC hospital on the dashboard list that Lown scores (26). H+H and SUNY
+  Downstate are public and have no tax exemption, so they are not scored. Lown does not list NYP
+  Brooklyn Methodist or Rockefeller University Hospital separately. The proposed benchmark is $0
+  (at least a fair share).
 - **What Lown counts:**
-  - *Community investment:* financial assistance at cost, community health programs,
-    subsidized services, cash gifts and community building. It leaves out Medicaid shortfall,
-    research and teaching.
-  - *Tax exemption:* federal, state and local taxes, tax-exempt bonds and donations.
-- **Names:** Mount Sinai West and Morningside was Mount Sinai St. Luke's and Roosevelt in 2019.
-- **Caveat:** Lown's figures change from year to year. Its newest national edition (2023 data)
-  puts NYU Langone at −$294M and NewYork-Presbyterian at −$248M.
-- **Chart 4 file:** values are rounded to one decimal. Lenox Hill's +$0.254M shows as 0.3.
+  - *Community investment:* financial assistance at cost (not bad debt), subsidized services,
+    community health programs, cash gifts and community building. It leaves out Medicaid
+    shortfall, research and teaching.
+  - *Tax exemption:* federal and state income tax, sales tax, property tax, tax-exempt bonds,
+    tax-exempt donations and federal unemployment tax.
+  - *Systems:* where a system files one Form 990, Lown splits community investment across its
+    hospitals by each hospital's share of the system's financial assistance.
+- **Names:** Lown lists NYU Langone as "Tisch Hospital", Montefiore as "Montefiore Hospital Moses
+  Campus", Brookdale as "One Brooklyn Health" and Mount Sinai West and Morningside as "Mount Sinai
+  Morningside-West".
+- **Earlier data:** this chart used Lown's NYC analysis of 2019 data ("Are NYC hospitals earning
+  their tax breaks?", November 2022, 21 hospitals) until Dec 16, 2026. That version is in the git
+  history and `build/lown_nyc_2019.py`.
+- **Chart 4 file:** values are rounded to one decimal. Mount Sinai Hospital's −$0.23M shows as −0.2.
 
 ## Data status
 
