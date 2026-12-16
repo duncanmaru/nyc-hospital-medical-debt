@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes: How NYC hospitals can prevent medical debt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181f;--muted:#5b6573;--navy:#0f2a4a;--good:#0b7a5c;--warn:#9a5a00;--accent:#1b64b8}
+*{box-sizing:border-box}
+body{margin:0;background:#e9edf2;font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+header.band{background:var(--navy);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:600}
+header.band nav a{color:#fff;margin-left:8px;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:2px 8px}
+header.band nav a.tab{padding:3px 12px}
+header.band nav a.on{background:#fff;color:var(--navy);border-color:#fff}
+header.band nav .sep{display:inline-block;width:1px;height:16px;background:rgba(255,255,255,.35);margin:0 4px 0 12px;vertical-align:-3px}
+main{max-width:860px;margin:0 auto;padding:16px}
+.intro,section{background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(15,42,74,.10);padding:20px;margin:16px 0}
+h1{font-size:32px;line-height:1.1;margin:0;color:var(--navy)}
+.intro p{margin:10px 0 0;color:var(--muted)}
+h2{font-size:21px;line-height:1.25;margin:0 0 6px;color:var(--navy)}
+.what{margin:0 0 4px}
+.facts{font-size:14px;color:var(--muted);margin:0 0 14px}
+.facts b{color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.col{border-radius:8px;padding:12px 14px;background:#f5f7fa;border-top:4px solid var(--muted)}
+.col.s{border-top-color:var(--good)} .col.l{border-top-color:var(--warn)} .col.o{border-top-color:var(--accent)}
+.col h3{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.col.s h3{color:var(--good)} .col.l h3{color:var(--warn)} .col.o h3{color:var(--accent)}
+.col ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}
+.col li{margin:0 0 6px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+footer{font-size:13px;color:var(--muted);padding:8px 4px 32px}
+footer a{color:var(--accent)}
+</style></head><body>
+<header class="band"><span>NYC Hospital Accountability Dashboard</span><nav><a class="tab" href="charts.html">Charts</a><a class="tab on" href="notes.html" aria-current="page">Notes</a></nav></header>
+<main>
+<div class="intro"><h1>Notes</h1></div>
+
+<section id="m1"><h2>1. Serving their share of Medicaid and uninsured patients?</h2>
+<p class="what">A hospital's share of the city's Medicaid and uninsured patient stays, compared with its share of the city's hospital beds. 1.0 is a fair share.</p>
+<p class="facts"><b>Data:</b> SPARCS inpatient discharges, 2024; licensed beds, 2024 ICR. <b>Hospitals:</b> 32. <b>Benchmark:</b> 1.0.</p>
+<div class="grid">
+<div class="col s"><h3>Strengths</h3><ul><li>SPARCS counts every hospital stay in the city.</li><li>Fair to big and small hospitals.</li></ul></div>
+<div class="col l"><h3>Limitations</h3><ul><li>Counts overnight stays only, not ER or clinic visits.</li><li>Hospitals with several sites are counted as one.</li></ul></div>
+<div class="col o"><h3>Better data</h3><ul><li>Add ER and clinic visits from SPARCS outpatient records.</li><li>Report each hospital site separately.</li></ul></div>
+</div></section>
+
+<section id="m2"><h2>2. Giving free care to patients who can't pay?</h2>
+<p class="what">What the hospital spent on free and discounted care, as a percent of its total spending.</p>
+<p class="facts"><b>Data:</b> NYS Institutional Cost Report (ICR), 2024, Exhibit 49. <b>Hospitals:</b> 36. <b>Benchmark:</b> 5%.</p>
+<div class="grid">
+<div class="col s"><h3>Strengths</h3><ul><li>Every hospital has to report it.</li><li>Counted at cost, not at billed prices.</li></ul></div>
+<div class="col l"><h3>Limitations</h3><ul><li>The 2024 ICR is as filed, not yet audited by the state.</li><li>Does not say how many patients were helped.</li></ul></div>
+<div class="col o"><h3>Better data</h3><ul><li>Use the audited ICR when the state releases it.</li><li>Ask hospitals how many patients they helped.</li></ul></div>
+</div></section>
+
+<section id="m3"><h2>3. Denying or stalling financial assistance?</h2>
+<p class="what">Of patients who applied for help with their bill, the percent denied, still waiting or told their application was incomplete.</p>
+<p class="facts"><b>Data:</b> NYS Institutional Cost Report (ICR), 2024, Exhibit 50. <b>Hospitals:</b> 21. H+H and hospitals with no data are left out. <b>Benchmark:</b> 50% or fewer.</p>
+<div class="grid">
+<div class="col s"><h3>Strengths</h3><ul><li>The only public count of what happens to applications.</li><li>Counts stalled applications, not just denials.</li></ul></div>
+<div class="col l"><h3>Limitations</h3><ul><li>Hospitals fill in the form differently. Nine say they approved every application.</li><li>Misses patients who never heard about the help or never applied.</li></ul></div>
+<div class="col o"><h3>Better data</h3><ul><li>Ask hospitals why they denied and how long a decision took.</li><li>One state application form for every hospital.</li></ul></div>
+</div></section>
+
+<section id="m4"><h2>4. Providing their fair share of care?</h2>
+<p class="what">What a nonprofit hospital spent on its community, minus what it saved by not paying taxes. Below $0 means less than its fair share.</p>
+<p class="facts"><b>Data:</b> Lown Institute Fair Share, built from IRS Form 990 Schedule H, 2019. <b>Hospitals:</b> 21 nonprofits. H+H is public and not scored. <b>Benchmark:</b> $0.</p>
+<div class="grid">
+<div class="col s"><h3>Strengths</h3><ul><li>Compares what a hospital gives with the tax break it gets.</li><li>In dollars, so easy to grasp.</li></ul></div>
+<div class="col l"><h3>Limitations</h3><ul><li>2019 data.</li><li>The tax break is an estimate.</li></ul></div>
+<div class="col o"><h3>Better data</h3><ul><li>Update each year from IRS Form 990 Schedule H.</li><li>Use NYC Department of Finance property tax exemption values.</li></ul></div>
+</div></section>
+
+<section id="all"><h2>All four</h2>
+<div class="grid">
+<div class="col s"><h3>Strengths</h3><ul><li>Uses data that exists today.</li><li>Follows a patient from getting care to getting a bill.</li></ul></div>
+<div class="col l"><h3>Limitations</h3><ul><li>None counts medical debt itself.</li><li>Question 4 uses 2019 data. The rest use 2024.</li></ul></div>
+<div class="col o"><h3>Better data</h3><ul><li>Count hospital lawsuits against patients from court records.</li><li>Add medical debt from credit reports and patient surveys.</li></ul></div>
+</div></section>
+
+<footer>Draft for discussion, not for distribution. <a href="docs/METHODS.md">Technical notes</a>. <a href="charts.html">Back to the charts</a>.</footer>
+</main>
+</body></html>
