@@ -1,7 +1,7 @@
 -- GrayTrail "health" database. NY Institutional Cost Report (ICR), NYC filers.
 -- 2024 = reported (as filed, UNAUDITED); 2022 = audited. Never mix data_basis.
 -- Ex49 line 123 cost of charity care: class 4805 = uninsured (col 1), 4806 = insured cost-sharing (col 2), 4804 = total.
--- Ex26 total operating expenses: class 308 line 25 (to be confirmed).
+-- Ex26 total operating expenses: class 308 line 25 (equals class 285 line 6 for all 40 NYC filers, 2024).
 -- Ex32 discharges: class 270 line 211 = total discharges, line 270 = Medicaid subtotal (broader than MCO 200 + FFS 214), 212 = Medicaid %.
 -- Ex50 financial aid funnel: v_ny_icr_financial_aid_funnel_by_hospital (NULL = not filed, not zero).
 WITH r AS (

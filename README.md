@@ -4,6 +4,9 @@
 > dashboard. The 2024 cost report figures are as filed by hospitals and have not yet been
 > audited by the NYS Department of Health. Numbers and wording will change.
 
+**Live pages:** [Charts](https://duncanmaru.github.io/nyc-hospital-medical-debt/charts.html) · [Notes](https://duncanmaru.github.io/nyc-hospital-medical-debt/notes.html) (data sources, strengths,
+limits and better data for each question) · [Printable version](https://duncanmaru.github.io/nyc-hospital-medical-debt/)
+
 A four-question dashboard on what New York City hospitals do to keep patients out of medical
 debt. It sits under the healthcare affordability agenda, medical debt prevention pillar. The
 questions follow a patient's path, from who a hospital serves to whether it provides its fair share of care:
@@ -30,6 +33,7 @@ discussion, not standards. Hospitals are colored in three groups, using the DOHM
 ```
 index.html                  The dashboard as one printable page (5 pages: lead-in + one per question)
 charts.html                 One web page that embeds the four published Datawrapper charts
+methods.html                Old link, forwards to notes.html
 notes.html                  Notes tab: what each question measures, its data source, strengths, limits and better data
 data/                       One tidy file per question, plus hospital groups and raw cost report values
 datawrapper/                The exact files behind the four Datawrapper charts, and the chart specs
@@ -44,8 +48,7 @@ docs/
 ## Datawrapper charts
 
 Four charts, one per question, built in Datawrapper from the files in `datawrapper/`. All four are
-published, and [`charts.html`](charts.html) embeds them on one page; serve the repository with
-GitHub Pages to get a single link. Each page of `index.html` also links to its interactive chart.
+published, and [`charts.html`](https://duncanmaru.github.io/nyc-hospital-medical-debt/charts.html) embeds them on one page, served by GitHub Pages. Each page of `index.html` also links to its interactive chart.
 See [`datawrapper/CHARTS.md`](datawrapper/CHARTS.md) for every
 setting, so the charts can be rebuilt or restyled the same way.
 
@@ -81,4 +84,5 @@ Cost Reports and SPARCS) and update those three files.
 - Lown's fair share for 2024, and state indigent care pool money next to the free care it pays for.
 - Audited 2024 figures, and proof that hospitals fill in the cost report the same way.
 
-See [`docs/METHODS.md`](docs/METHODS.md) for the caveats on each question.
+See [`docs/METHODS.md`](docs/METHODS.md) for the caveats on each question, and the
+[Notes tab](https://duncanmaru.github.io/nyc-hospital-medical-debt/notes.html) for new or better data that could fill these gaps.
