@@ -66,3 +66,4 @@ svg.chart { width:100%; height:auto; display:block; }
 .mini .mb { font-size:10px; font-weight:700; fill:var(--ink); }
 
 .sub.why { color:var(--ink,#1f2937); margin-top:-6px; }
+.lead .note { font-size:14px; line-height:1.5; color:var(--ink); margin:6px 0 12px; }

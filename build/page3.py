@@ -140,6 +140,8 @@ M={1:"Applications denied, pending or incomplete, % of all applications.",
  3:"Share of the city's Medicaid and uninsured inpatient stays ÷ share of its beds.",
  4:"Lown Institute: care and services for the community minus the value of the tax exemption, $ millions."}
 
+NOTE="About 769,000 New York City adults carry medical debt. Under H.R. 1, nearly 1 million New Yorkers are expected to lose Medicaid or Essential Plan coverage, and uninsured adults are nearly 3 times as likely to carry medical debt. Hospitals can work with public health to stop new debt from forming: enroll patients in coverage, give free care and financial assistance to patients who can't pay, and treat their share of Medicaid and uninsured patients."
+SRC='Medical debt: NYC Health Department, JAMA Network Open 2026. Coverage loss: NYS Comptroller, Dec 2025.'
 W3='<b>Why it matters:</b> Medicaid prevents medical debt. Uninsured NYC adults are nearly 3 times as likely as adults with public coverage to owe over $500 in medical bills (NYC Health Department, JAMA Network Open 2026). A hospital that treats its share of Medicaid and uninsured patients, and helps them enroll, prevents that debt.'
 W4="<b>Why it matters:</b> Nonprofit hospitals get their tax break in return for caring for their community, starting with patients who can't pay. Of the six furthest below $0, the five with data also treat less than their share of Medicaid and uninsured patients (question 3)."
 # ---------- metric pages ----------
@@ -168,10 +170,11 @@ for i,(n,q,m,h,svg) in enumerate(steps):
     if i<len(steps)-1: cards.append('<div class="arrow" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M2 2 L9 9 L16 2" fill="none" stroke="#9aa5b3" stroke-width="2.2" stroke-linecap="round"/></svg></div>')
 lead=(f'<section class="page lead" id="m0"><header class="band"><span>NYC Hospital Accountability Dashboard</span><span>Draft, page 1 of {NPAGES}</span></header>'
  '<div class="kicker">Healthcare affordability: medical debt prevention</div><h2>How NYC hospitals can prevent medical debt</h2>'
+ '<p class="note">'+E(NOTE)+'</p>'
  '<p class="sub">Four questions on whether hospitals meet their obligations to patients who can\'t pay, each with a simple benchmark. Bars show each group\'s median hospital; the dashed line is the benchmark.</p>'
  f'<div class="legend">{LEG}</div><div class="flow">{"".join(cards)}</div>'
  '<div class="gap"><b>Not shown yet:</b> medical debt itself (court records, surveys), Lown\'s fair share for 2024, and audited 2024 figures.</div>'
- '<div class="foot"><p class="src">Sources: NY Institutional Cost Reports 2024 as filed, not yet audited; SPARCS 2024; Lown Institute, 2019 data. Benchmarks are proposed for discussion.</p></div></section>')
+ '<div class="foot"><p class="src">Sources: NY Institutional Cost Reports 2024 as filed, not yet audited; SPARCS 2024; Lown Institute, 2019 data. '+E(SRC)+' Benchmarks are proposed for discussion.</p></div></section>')
 
 c1=chart(m1,["psi"],lambda r:f'{r["psi"]:.2f}',2.0,lambda v:f"{v:.1f}",ref=1.0,ref_label="Benchmark: 1.0")
 p1=page(4,3,Q[3], M[3]+" 2024. Benchmark 1.0, a fair share.</p><p class=\"sub why\">"+W3+"",
