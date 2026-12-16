@@ -36,16 +36,7 @@ Percentages are 0 to 100.
 | `charity_care_cost_insured_usd` | Exhibit 49 line 123, column 2. |
 | `operating_expenses_usd` | Total operating expenses. |
 
-## `data/3_unpaid_bills_forgiven_vs_written_off_2024.csv` — question 3 (36)
-
-| Column | Meaning |
-|--------|---------|
-| `forgiven_pct` | Charity care cost ÷ (charity care cost + non-Medicare bad debt cost). |
-| `written_off_pct` | 100 − `forgiven_pct`. |
-| `charity_care_cost_usd` | Exhibit 49 line 123, all patients. |
-| `bad_debt_cost_non_medicare_usd` | Exhibit 49 line 129, all patients. |
-
-## `data/4_financial_aid_denied_pending_incomplete_2024.csv` — question 4 (37)
+## `data/3_financial_aid_denied_pending_incomplete_2024.csv` — question 3 (37)
 
 | Column | Meaning |
 |--------|---------|
@@ -54,12 +45,12 @@ Percentages are 0 to 100.
 | `not_broken_out_pct` | Not approved but not filed as denied, pending or incomplete. 0 for every hospital in 2024. |
 | `applications`, `approved`, `denied`, `pending`, `incomplete` | Counts from Exhibit 50, all-county total. Blank = line left blank in the filing. |
 
-## `data/5_lown_fair_share_spending_2019.csv` — question 5 (21)
+## `data/4_lown_fair_share_spending_2019.csv` — question 4 (21)
 
 | Column | Meaning |
 |--------|---------|
 | `lown_name` | Hospital name as Lown published it. |
-| `fair_share_musd` | Community investment − tax exemption value, $ millions. Negative = deficit. |
+| `fair_share_musd` | Community investment − tax exemption value, $ millions. Negative = less care than its fair share. |
 | `tax_exemption_musd` | Lown's estimate of the value of the tax exemption, $ millions. |
 | `community_investment_musd` | Lown's community investment, $ millions. |
 
@@ -79,7 +70,7 @@ Raw cost report values from `sql/1_icr_by_hospital_2024_reported_2022_audited.sq
 | `year`, `basis` | `2024 reported` (as filed, unaudited) or `2022 audited`. Never mix. |
 | `cc_unins`, `cc_ins`, `cc_total` | Exhibit 49 line 123 cost of charity care: uninsured (class 4805), insured cost-sharing (4806), total (4804). |
 | `opex` | Total operating expenses (Exhibit 26, class 308 line 25). |
-| `mcaid_dc`, `total_dc` | Exhibit 32 discharges: Medicaid subtotal (class 270 line 270) and total (line 211). Not used in the five measures. |
+| `mcaid_dc`, `total_dc` | Exhibit 32 discharges: Medicaid subtotal (class 270 line 270) and total (line 211). Not used in the four measures. |
 | `applied`, `approved`, `denied`, `pending`, `incomplete` | Exhibit 50 financial aid counts. |
 
 ## `datawrapper/chart*.csv`
@@ -93,6 +84,5 @@ legend labels.
 |------|--------------------------|
 | `chart1_share_of_medicaid_uninsured_2024.csv` | PSI, one column per group |
 | `chart2_free_care_2024.csv` | `uninsured` and `insured copays` per group, % of operating spending, 1 decimal |
-| `chart3_forgiven_vs_written_off_2024.csv` | `forgiven` and `written off` per group, % |
-| `chart4_aid_denied_pending_incomplete_2024.csv` | `denied`, `pending` and `incomplete` per group, % of applications |
-| `chart5_lown_fair_share_2019.csv` | Fair share in $ millions, `Other safety net` and `Not safety net` (H+H is not scored), 1 decimal |
+| `chart3_aid_denied_pending_incomplete_2024.csv` | `denied`, `pending` and `incomplete` per group, % of applications |
+| `chart4_lown_fair_share_2019.csv` | Fair share in $ millions, `Other safety net` and `Not safety net` (H+H is not scored), 1 decimal |

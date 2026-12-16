@@ -1,4 +1,4 @@
-"""v3 data build: five metrics in patient order, with safety-net groups from the DOHMH safety-net hospital list (Dec 15, 2026)."""
+"""v3 data build: four published metrics in patient order (the forgiven-vs-bad-debt measure is still computed but no longer published), with safety-net groups from the DOHMH safety-net hospital list (Dec 15, 2026)."""
 import csv, json, statistics, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icr_raw import ROWS, NAMES
@@ -46,7 +46,7 @@ for o,r in cur.items():
         charity_care_cost_uninsured_usd=r["cc_unins"], charity_care_cost_insured_usd=r["cc_ins"], operating_expenses_usd=r["opex"]))
 m2.sort(key=lambda x:-x["pct"])
 
-# 3. Unpaid bills forgiven vs written off: cost of charity care / (cost of charity care + cost of non-Medicare bad debt), all patients.
+# Not published (dropped Dec 16, 2026). Unpaid bills forgiven vs written off: cost of charity care / (cost of charity care + cost of non-Medicare bad debt), all patients.
 m3=[]; miss3=[]
 for o in cur:
     cc,bd=BD.get(o,(None,None))
@@ -84,9 +84,8 @@ for old in os.listdir(D):
     if old[0].isdigit(): os.remove(os.path.join(D,old))
 write("1_proportional_share_index_2024.csv", m1)
 write("2_free_care_share_of_operating_expenses_2024.csv", m2)
-write("3_unpaid_bills_forgiven_vs_written_off_2024.csv", m3)
-write("4_financial_aid_denied_pending_incomplete_2024.csv", m4)
-write("5_lown_fair_share_spending_2019.csv", m5)
+write("3_financial_aid_denied_pending_incomplete_2024.csv", m4)
+write("4_lown_fair_share_spending_2019.csv", m5)
 with open(os.path.join(D,"hospital_groups.csv"),"w",newline="") as f:
     w=csv.writer(f); w.writerow(["opcert","hospital","group","specialty","note"])
     for o in sorted(NAMES, key=lambda k:NAMES[k]):

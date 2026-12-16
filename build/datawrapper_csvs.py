@@ -1,4 +1,4 @@
-"""Make the five Datawrapper chart files from the metric files in data/.
+"""Make the four Datawrapper chart files from the metric files in data/.
 
 Datawrapper colors a stacked bar by column, so each group (and each part of a bar)
 gets its own column, and a hospital has values only in its own group's columns.
@@ -56,17 +56,12 @@ r = sorted(read("2_free_care_share_of_operating_expenses_2024.csv"), key=lambda 
 write("chart2_free_care_2024.csv",
       *wide(r, [("uninsured_pct", "uninsured"), ("insured_pct", "insured copays")], one_decimal))
 
-# 3. Unpaid bills: forgiven + written off, stacked to 100%.
-r = sorted(read("3_unpaid_bills_forgiven_vs_written_off_2024.csv"), key=lambda x: -float(x["forgiven_pct"]))
-write("chart3_forgiven_vs_written_off_2024.csv",
-      *wide(r, [("forgiven_pct", "forgiven"), ("written_off_pct", "written off")]))
-
-# 4. Financial aid applications: denied + pending + incomplete, stacked.
-r = sorted(read("4_financial_aid_denied_pending_incomplete_2024.csv"), key=lambda x: -float(x["not_approved_pct"]))
-write("chart4_aid_denied_pending_incomplete_2024.csv",
+# 3. Financial aid applications: denied + pending + incomplete, stacked.
+r = sorted(read("3_financial_aid_denied_pending_incomplete_2024.csv"), key=lambda x: -float(x["not_approved_pct"]))
+write("chart3_aid_denied_pending_incomplete_2024.csv",
       *wide(r, [("denied_pct", "denied"), ("pending_pct", "pending"), ("incomplete_pct", "incomplete")]))
 
-# 5. Lown fair share: diverging bars around $0. H+H is public, so Lown does not score it.
-r = sorted(read("5_lown_fair_share_spending_2019.csv"), key=lambda x: float(x["fair_share_musd"]))
-write("chart5_lown_fair_share_2019.csv", ["Hospital", "Other safety net", "Not safety net"],
+# 4. Lown fair share: diverging bars around $0. H+H is public, so Lown does not score it.
+r = sorted(read("4_lown_fair_share_spending_2019.csv"), key=lambda x: float(x["fair_share_musd"]))
+write("chart4_lown_fair_share_2019.csv", ["Hospital", "Other safety net", "Not safety net"],
       [[x["hospital"]] + [one_decimal(x["fair_share_musd"]) if x["group"] == g else "" for g in ("Other safety net", "Not safety net")] for x in r])

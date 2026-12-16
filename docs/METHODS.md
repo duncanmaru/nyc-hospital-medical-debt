@@ -1,6 +1,6 @@
 # Methods
 
-How each of the five measures is defined, which hospitals are in it, and what to keep in mind
+How each of the four measures is defined, which hospitals are in it, and what to keep in mind
 when reading it. Code references point to `build/build3.py`.
 
 ## Hospitals and groups
@@ -62,23 +62,7 @@ Free care % = (Exhibit 49 line 123, column 1 uninsured + column 2 insured) ÷ to
   Brooklyn and Rockefeller University Hospital.
 - **Caveat:** multi-campus systems file one report for all campuses.
 
-## 3. Forgiving unpaid bills, or writing them off as bad debt? (2024)
-
-```
-Forgiven % = line 123 cost of charity care ÷ (line 123 + line 129 cost of non-Medicare bad debt)
-Written off % = 100 − forgiven %
-```
-
-- **Source:** NY Institutional Cost Report 2024 as filed, Exhibit 49, all patients (class 4804).
-  Query: `sql/6_icr_forgiven_vs_bad_debt_2024.sql`.
-- **Left out:**
-  - The rule: no charity care line, negative bad debt, or under $1M in the two lines combined.
-  - Hospitals: Calvary, Henry J. Carter (NYC H+H), Mount Sinai Brooklyn and Rockefeller University Hospital.
-- **Medicare bad debt is not counted.** Medicare partly repays it.
-- **Read it with question 4.** Collecting harder lowers bad debt and so raises this share.
-  Hospitals with wealthier patients also tend to have less bad debt.
-
-## 4. Denying or stalling financial assistance? (2024)
+## 3. Denying or stalling financial assistance? (2024)
 
 ```
 Not approved % = (applications − approved) ÷ applications
@@ -98,17 +82,18 @@ Not approved % = (applications − approved) ÷ applications
     what happened.
   - Very small counts swing widely. The `applications` column gives the count.
 
-## 5. Giving back as much as their tax breaks are worth? (2019)
+## 4. Providing their fair share of care? (2019)
 
 ```
-Fair share = community investment − value of tax exemption   ($ millions; below zero is a deficit)
+Fair share = spending on care and services for the community − value of tax exemption
+             ($ millions; below zero means less care than its fair share)
 ```
 
 - **Source:** Lown Institute, "Are NYC hospitals earning their tax breaks?" (November 2022),
   2019 data from IRS Form 990 Schedule H and Lown's tax estimates. The figures are reproduced
   as published, not recalculated. They are typed in `build/lown_nyc_2019.py`.
-- **Who is scored:** private nonprofits only. H+H is public and gets no tax break, so the
-  benchmark is break even at $0.
+- **Who is scored:** private nonprofits only. H+H is public and has no tax exemption, so the
+  benchmark is $0.
 - **What Lown counts:**
   - *Community investment:* financial assistance at cost, community health programs,
     subsidized services, cash gifts and community building. It leaves out Medicaid shortfall,
@@ -117,7 +102,7 @@ Fair share = community investment − value of tax exemption   ($ millions; belo
 - **Names:** Mount Sinai West and Morningside was Mount Sinai St. Luke's and Roosevelt in 2019.
 - **Caveat:** Lown's figures change from year to year. Its newest national edition (2023 data)
   puts NYU Langone at −$294M and NewYork-Presbyterian at −$248M.
-- **Chart 5 file:** values are rounded to one decimal. Lenox Hill's +$0.254M shows as 0.3.
+- **Chart 4 file:** values are rounded to one decimal. Lenox Hill's +$0.254M shows as 0.3.
 
 ## Data status
 
