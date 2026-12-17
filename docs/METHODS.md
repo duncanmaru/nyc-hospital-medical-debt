@@ -35,7 +35,7 @@ Not approved % = (applications − approved) ÷ applications
                = denied % + pending % + incomplete %
 ```
 
-- **Source:** NY Institutional Cost Report 2024 as filed, Exhibit 50 (Patient Financial Aid
+- **Source:** NY Institutional Cost Report 2024 (audited), Exhibit 50 (Patient Financial Aid
   Report), all-county total.
 - **Benchmark:** 10% or fewer.
 - **Pending and incomplete** are counted at year end.
@@ -60,13 +60,13 @@ Not approved % = (applications − approved) ÷ applications
 Free care % = (Exhibit 49 line 123, column 1 uninsured + column 2 insured) ÷ total operating expenses
 ```
 
-- **Source:** NY Institutional Cost Report 2024 as filed.
+- **Source:** NY Institutional Cost Report 2024 (audited).
   - Exhibit 49, all patients, line 123, cost of charity care: column 1 is uninsured patients
     (class 4805), column 2 is insured patients' deductibles and copays (class 4806).
   - Total operating expenses from the same report (Exhibit 26, class 308 line 25). For all 40
     NYC filers in 2024 it equals total operating expenses on the statement of revenue and
     expenses (class 285 line 6), about $70 billion citywide.
-  - Query: `sql/1_icr_by_hospital_2024_reported_2022_audited.sql`.
+  - Query: `sql/1_icr_by_hospital_2024_2022_audited.sql`.
 - **Benchmark:** 5% or more.
 - **Valued at cost**, not charges.
 - **Left out** (nothing filed on line 123): Calvary, Henry J. Carter (NYC H+H), Mount Sinai
@@ -139,7 +139,8 @@ Fair share = spending on care and services for the community − value of tax ex
 
 ## Data status
 
-- **2024 cost report values** are as filed by hospitals and not yet audited by NYS DOH.
-- **2022 audited values** are in `data/icr_raw_values_2022_audited_2024_reported.csv` for
+- **2024 cost report values** are audited. They replaced the as-filed values on December 17, 2026;
+  `docs/AUDIT_CHANGES.md` lists what moved.
+- **2022 audited values** are in `data/icr_raw_values_2022_2024_audited.csv` for
   comparison.
 - **Never mix the two bases** in one measure.

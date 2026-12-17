@@ -1,6 +1,6 @@
 opcert,hospital,group,psi,medicaid_selfpay_discharges,medicaid_discharges,selfpay_discharges,all_discharges,share_of_nyc_medicaid_selfpay_pct,beds,share_of_nyc_beds_pct
 7000008,Lincoln (NYC H+H),NYC Health + Hospitals,1.83,11486,11257,229,17929,3.13,287,1.71
-7003000,Elmhurst (NYC H+H),NYC Health + Hospitals,1.75,13741,12920,821,21127,3.74,358,2.14
+7003000,Elmhurst (NYC H+H),NYC Health + Hospitals,1.75,13741,12920,821,21127,3.74,358,2.13
 7000001,BronxCare,Other safety net,1.72,15376,14936,440,25447,4.19,409,2.44
 7003007,Queens Hospital (NYC H+H),NYC Health + Hospitals,1.69,7385,7179,206,12322,2.01,200,1.19
 7001035,Wyckoff Heights,Other safety net,1.65,8650,8439,211,11709,2.36,240,1.43
@@ -8,8 +8,8 @@ opcert,hospital,group,psi,medicaid_selfpay_discharges,medicaid_discharges,selfpa
 7003001,Flushing,Other safety net,1.63,7740,7495,245,12878,2.11,217,1.29
 7000014,SBH Health System,Other safety net,1.62,9194,8368,826,14411,2.5,259,1.54
 7002001,Bellevue (NYC H+H),NYC Health + Hospitals,1.58,18219,16985,1234,28630,4.96,527,3.14
+7004010,Richmond University,Other safety net,1.39,6280,5937,343,14960,1.71,207,1.23
 7001020,Maimonides,Other safety net,1.38,17306,16969,337,32485,4.71,574,3.42
-7004010,Richmond University,Other safety net,1.38,6280,5937,343,14960,1.71,207,1.23
 7002021,Metropolitan (NYC H+H),NYC Health + Hospitals,1.36,5836,5627,209,8243,1.59,196,1.17
 7003003,Jamaica,Other safety net,1.36,8191,7874,317,16944,2.23,275,1.64
 7002009,Harlem (NYC H+H),NYC Health + Hospitals,1.31,6225,5723,502,10261,1.69,217,1.29
@@ -18,16 +18,16 @@ opcert,hospital,group,psi,medicaid_selfpay_discharges,medicaid_discharges,selfpa
 7001024,St. John's Episcopal,Other safety net,1.17,3756,3617,139,9375,1.02,147,0.88
 7001045,Woodhull (NYC H+H),NYC Health + Hospitals,1.13,5906,5737,169,9270,1.61,238,1.42
 7001003,Brooklyn Hospital Center,Other safety net,1.11,5579,5503,76,11354,1.52,230,1.37
-7003004,Long Island Jewish (Northwell),Not safety net,1.1,27878,27292,586,74125,7.59,1153,6.88
+7003004,Long Island Jewish (Northwell),Not safety net,1.1,27878,27292,586,74125,7.59,1161,6.92
 7001002,Brookdale (One Brooklyn Health),Other safety net,1.07,10091,9807,284,20541,2.75,430,2.56
-7000006,Montefiore,Other safety net,0.99,31344,31049,295,78101,8.53,1450,8.65
+7000006,Montefiore,Other safety net,0.99,31344,31049,295,78101,8.53,1450,8.64
 7003010,NewYork-Presbyterian Queens,Other safety net,0.97,10243,9674,569,29232,2.79,480,2.86
-7002002,Mount Sinai Beth Israel,Other safety net,0.86,2141,1965,176,15827,0.58,113,0.67
+7002002,Mount Sinai Beth Israel,Other safety net,0.87,2141,1965,176,15827,0.58,113,0.67
 7002053,NYU Langone,Not safety net,0.78,27478,26400,1078,85304,7.48,1617,9.64
 7004003,Staten Island University (Northwell),Not safety net,0.76,9055,8742,313,40331,2.47,544,3.24
 7002054,NewYork-Presbyterian,Not safety net,0.7,43576,41024,2552,144769,11.86,2836,16.91
 7002017,Lenox Hill (Northwell),Not safety net,0.65,5944,5528,416,31477,1.62,419,2.5
 7001037,SUNY Downstate,Other safety net,0.52,3062,2898,164,7271,0.83,268,1.6
-7002024,Mount Sinai Hospital,Not safety net,0.38,8721,7583,1138,62960,2.37,1049,6.26
+7002024,Mount Sinai Hospital,Not safety net,0.38,8721,7583,1138,62960,2.37,1049,6.25
 7002032,Mount Sinai West and Morningside,Not safety net,0.25,3383,2275,1108,44867,0.92,620,3.7
 7001008,Maimonides Midwood,Other safety net,0.14,417,386,31,6018,0.11,134,0.8

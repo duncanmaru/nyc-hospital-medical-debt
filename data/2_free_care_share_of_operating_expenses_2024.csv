@@ -10,28 +10,28 @@ opcert,hospital,group,pct,uninsured_pct,insured_pct,charity_care_cost_uninsured_
 7001016,Kings County (NYC H+H),NYC Health + Hospitals,8.48,8.4,0.073,109425418,949374,1302091992
 7000002,Jacobi (NYC H+H),NYC Health + Hospitals,7.73,7.66,0.069,110403992,989786,1440409428
 7000014,SBH Health System,Other safety net,4.02,4.02,0.0,23277057,,579095633
-7003001,Flushing,Other safety net,2.51,2.51,0.0,10002012,,398185938
-7002032,Mount Sinai West and Morningside,Not safety net,2.43,0.89,1.546,17077127,29769100,1925037151
+7003001,Flushing,Other safety net,2.52,2.52,0.0,10040504,,398185938
+7002032,Mount Sinai West and Morningside,Not safety net,2.43,0.89,1.546,17077207,29769100,1925037151
 7002026,NY Eye and Ear (Mount Sinai),Other safety net,2.37,2.09,0.282,2930622,396537,140508000
 7003003,Jamaica,Other safety net,2.35,2.35,0.0,20816742,,887002733
-7001002,Brookdale (One Brooklyn Health),Other safety net,2.34,2.1,0.242,25580856,2956443,1219657041
+7001002,Brookdale (One Brooklyn Health),Other safety net,2.34,2.1,0.242,25580902,2956443,1219657041
 7002002,Mount Sinai Beth Israel,Other safety net,1.69,0.99,0.707,8327280,5963452,843466401
-7004010,Richmond University,Other safety net,1.6,1.39,0.215,7831976,1214647,564450345
-7002043,Gracie Square,Not safety net,1.49,1.49,0.0,1247905,,84023651
-7000001,BronxCare,Other safety net,1.36,1.3,0.059,12847766,586687,988370008
-7001020,Maimonides,Other safety net,1.33,0.97,0.357,17911847,6557525,1839092129
-7002024,Mount Sinai Hospital,Not safety net,1.32,0.98,0.347,41891849,14904210,4290731507
-7002053,NYU Langone,Not safety net,1.24,0.78,0.455,69909756,40726797,8956110401
+7004010,Richmond University,Other safety net,1.6,1.38,0.215,7813125,1214647,564450346
+7000001,BronxCare,Other safety net,1.36,1.3,0.059,12845992,586687,988370008
+7001020,Maimonides,Other safety net,1.33,0.97,0.357,17913503,6557525,1839092129
+7002024,Mount Sinai Hospital,Not safety net,1.32,0.97,0.347,41707349,14904210,4290731507
+7002053,NYU Langone,Not safety net,1.23,0.78,0.455,69864988,40726797,8956110401
 7002054,NewYork-Presbyterian,Not safety net,1.09,0.44,0.656,44553176,66884437,10195560000
 7003010,NewYork-Presbyterian Queens,Other safety net,1.09,0.33,0.757,6537570,14865351,1964916461
-7002017,Lenox Hill (Northwell),Not safety net,1.06,0.69,0.372,14397068,7767707,2089252076
-7001035,Wyckoff Heights,Other safety net,0.95,0.44,0.506,1984714,2287292,451766974
-7003004,Long Island Jewish (Northwell),Not safety net,0.87,0.48,0.393,22449182,18497522,4701089592
+7002017,Lenox Hill (Northwell),Not safety net,1.05,0.68,0.372,14193721,7767707,2089252076
+7001035,Wyckoff Heights,Other safety net,0.95,0.44,0.506,1985037,2287292,451766974
+7003004,Long Island Jewish (Northwell),Not safety net,0.86,0.47,0.393,22146959,18497522,4701089592
 7000006,Montefiore,Other safety net,0.79,0.58,0.21,32856151,11807093,5629490000
-7001003,Brooklyn Hospital Center,Other safety net,0.79,0.78,0.006,4217372,30602,539916927
-7004003,Staten Island University (Northwell),Not safety net,0.7,0.43,0.279,8168134,5355066,1919353175
+7001003,Brooklyn Hospital Center,Other safety net,0.79,0.78,0.006,4216597,30596,540274000
+7004003,Staten Island University (Northwell),Not safety net,0.7,0.42,0.279,8080118,5355066,1919353175
 7001024,St. John's Episcopal,Other safety net,0.59,0.59,0.006,2588780,27886,442012111
 7002012,Hospital for Special Surgery,Not safety net,0.58,0.19,0.393,3069755,6512757,1655110037
 7001037,SUNY Downstate,Other safety net,0.36,0.11,0.245,619390,1354898,554043760
 7002020,Memorial Sloan Kettering,Not safety net,0.31,0.02,0.293,1317820,19448436,6639573177
-7001008,Maimonides Midwood,Other safety net,0.03,0.01,0.02,10709,34017,166124122
+7002043,Gracie Square,Not safety net,0.07,0.07,0.0,62105,,84023651
+7001008,Maimonides Midwood,Other safety net,0.03,0.01,0.02,10706,34017,166124122

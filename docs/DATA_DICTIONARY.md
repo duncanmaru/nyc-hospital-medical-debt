@@ -61,13 +61,13 @@ Percentages are 0 to 100.
 | `specialty` | `True` for specialty hospitals left out of question 3 (PSI). |
 | `note` | Why a hospital's group needs a word: a safety-net campus inside the certificate, or not on the safety-net list. |
 
-## `data/icr_raw_values_2022_audited_2024_reported.csv` (80 = 40 hospitals × 2 years)
+## `data/icr_raw_values_2022_2024_audited.csv` (80 = 40 hospitals × 2 years)
 
-Raw cost report values from `sql/1_icr_by_hospital_2024_reported_2022_audited.sql`.
+Raw cost report values from `sql/1_icr_by_hospital_2024_2022_audited.sql`.
 
 | Column | Meaning |
 |--------|---------|
-| `year`, `basis` | `2024 reported` (as filed, unaudited) or `2022 audited`. Never mix. |
+| `year`, `basis` | `audited` for both years. Never mix with as-filed (`reported`) rows. |
 | `cc_unins`, `cc_ins`, `cc_total` | Exhibit 49 line 123 cost of charity care: uninsured (class 4805), insured cost-sharing (4806), total (4804). |
 | `opex` | Total operating expenses (Exhibit 26, class 308 line 25). |
 | `mcaid_dc`, `total_dc` | Exhibit 32 discharges: Medicaid subtotal (class 270 line 270) and total (line 211). Not used in the four measures. |

@@ -5,11 +5,12 @@ opcert,hospital,group,not_approved_pct,denied_pct,pending_pct,incomplete_pct,not
 7002020,Memorial Sloan Kettering,Not safety net,58.0,1.26,15.75,40.97,0.0,3798,1596,48,598,1556
 7001045,Woodhull (NYC H+H),NYC Health + Hospitals,56.1,4.11,2.04,50.0,0.0,16896,7409,694,345,8448
 7004003,Staten Island University (Northwell),Not safety net,50.0,39.3,0.54,10.16,0.0,2412,1206,948,13,245
+7002009,Harlem (NYC H+H),NYC Health + Hospitals,48.9,48.66,0.23,0.0,0.0,8798,4497,4281,20,
 7000011,Calvary,Not safety net,45.1,15.93,10.62,18.58,0.0,113,62,18,12,21
 7001035,Wyckoff Heights,Other safety net,34.3,3.0,1.5,29.83,0.0,466,306,14,7,139
 7000001,BronxCare,Other safety net,33.7,0.0,33.65,0.0,0.0,11361,7538,,3823,
 7003004,Long Island Jewish (Northwell),Not safety net,26.8,1.48,25.3,0.0,0.0,4716,3453,70,1193,
-7002017,Lenox Hill (Northwell),Not safety net,22.9,1.99,20.89,0.0,0.0,1460,1126,29,305,
+7002017,Lenox Hill (Northwell),Not safety net,24.8,2.19,22.61,0.0,0.0,1641,1234,36,371,
 7002024,Mount Sinai Hospital,Not safety net,21.1,2.49,3.54,15.06,0.0,2005,1582,50,71,302
 7001009,South Brooklyn Health (NYC H+H),NYC Health + Hospitals,20.0,19.88,0.12,0.0,0.0,12865,10291,2558,16,
 7001003,Brooklyn Hospital Center,Other safety net,17.9,0.1,0.79,16.98,0.0,1013,832,1,8,172

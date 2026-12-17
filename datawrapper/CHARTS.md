@@ -6,9 +6,9 @@ publicly. Each chart carries the note "Draft for discussion, not for distributio
 
 | # | Chart | Link |
 |---|-------|------|
-| 1 | Denying or stalling financial assistance? | https://datawrapper.dwcdn.net/8IoC0/9/ |
-| 2 | Giving free care to patients who can't pay? | https://datawrapper.dwcdn.net/l8mcl/4/ |
-| 3 | Treating their share of patients who can't pay? | https://datawrapper.dwcdn.net/Sthr9/6/ |
+| 1 | Denying or stalling financial assistance? | https://datawrapper.dwcdn.net/8IoC0/10/ |
+| 2 | Giving free care to patients who can't pay? | https://datawrapper.dwcdn.net/l8mcl/5/ |
+| 3 | Treating their share of patients who can't pay? | https://datawrapper.dwcdn.net/Sthr9/7/ |
 | 4 | Providing care worth at least their tax break? | https://datawrapper.dwcdn.net/reeIS/8/ |
 
 [`../charts.html`](../charts.html) embeds all four on one page. When a chart is republished,
@@ -47,7 +47,7 @@ The PSI and Lown charts have one part per group and use the first color.
   Dashed line: benchmark of 10% or fewer.
 - **Notes:** 2024. Not shown: NYC Health + Hospitals, and hospitals that reported nothing denied,
   pending or incomplete. Draft for discussion, not for distribution.
-- **Source:** NY Institutional Cost Reports 2024 (Exhibit 50), as filed
+- **Source:** NY Institutional Cost Reports 2024 (Exhibit 50), audited
 
 ## 2. Giving free care to patients who can't pay?
 
@@ -56,7 +56,7 @@ The PSI and Lown charts have one part per group and use the first color.
 - **Description:** Cost of free and discounted care, % of operating spending. Darker: uninsured; lighter:
   insured patients' bills. Dashed line: benchmark of 5%.
 - **Notes:** 2024. Draft for discussion, not for distribution.
-- **Source:** NY Institutional Cost Reports 2024 (Exhibit 49)
+- **Source:** NY Institutional Cost Reports 2024 (Exhibit 49), audited
 
 ## 3. Treating their share of patients who can't pay?
 
@@ -66,7 +66,7 @@ The PSI and Lown charts have one part per group and use the first color.
   adults with public coverage to owe over $500 in medical bills (JAMA Network Open 2026). Share of the
   city's Medicaid and uninsured inpatient stays ÷ share of its beds. Dashed line: benchmark of 1.0, a fair share.
 - **Notes:** 2024. General hospitals in NYC. Draft for discussion, not for distribution.
-- **Source:** NYS SPARCS 2024 discharges; NY Institutional Cost Reports (beds)
+- **Source:** NYS SPARCS 2024 discharges; NY Institutional Cost Reports 2024, audited (beds)
 
 ## 4. Providing care worth at least their tax break?
 

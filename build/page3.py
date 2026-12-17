@@ -79,7 +79,7 @@ def seglegend(names): return ''.join(f'<span class="lt"><i style="background:{CO
 GROUPNOTE="Groups: DOHMH safety-net hospital list. † One certificate covers several campuses; grouped by its main campus."
 
 # Published Datawrapper versions of each chart (see datawrapper/CHARTS.md)
-DW={1:'8IoC0/9',2:'l8mcl/4',3:'Sthr9/6',4:'reeIS/8'}
+DW={1:'8IoC0/10',2:'l8mcl/5',3:'Sthr9/7',4:'reeIS/8'}
 
 def page(pno, num, title, sub, tiles_html, legend, chart_svg, notes, source):
     return (f'<section class="page" id="m{num}">'
@@ -183,7 +183,7 @@ lead=(f'<section class="page lead" id="m0"><header class="band"><span>NYC Hospit
  '<p class="sub">Four questions on whether hospitals meet their obligations to patients who can\'t pay, each with a simple benchmark. Bars show each group\'s median hospital; the dashed line is the benchmark.</p>'
  f'<div class="legend">{LEG}</div><div class="flow">{"".join(cards)}</div>'
  '<div class="gap"><b>Not shown yet:</b> medical debt itself (court records, surveys) and audited 2024 figures.</div>'
- '<div class="foot"><p class="src">Sources: NY Institutional Cost Reports 2024 as filed, not yet audited; SPARCS 2024; Lown Institute, 2023 data (2026 report). '+E(SRC)+' Benchmarks are proposed for discussion.</p></div></section>')
+ '<div class="foot"><p class="src">Sources: NY Institutional Cost Reports 2024, audited; SPARCS 2024; Lown Institute, 2023 data (2026 report). '+E(SRC)+' Benchmarks are proposed for discussion.</p></div></section>')
 
 c1=chart(m1,["psi"],lambda r:hu(r["psi"],1),2.0,lambda v:f"{v:.1f}",ref=1.0,ref_label="Benchmark: 1.0",avail=470)
 p1=page(4,3,Q[3], M[3]+" 2024. Benchmark 1.0, a fair share.</p><p class=\"sub why\">"+W3+"",
@@ -195,14 +195,14 @@ c2=chart(m2,["uninsured_pct","insured_pct"],lambda r:pct(r["pct"]),22,lambda v:f
 p2=page(3,2,Q[2], M[2]+" 2024. Benchmark 5%.",
  tiles(2,"unins",pct),LEG+seglegend(["Uninsured patients","Insured patients' deductibles and copays"]),c2,
  "Not in the 2024 filing: "+", ".join(d["miss23"])+". Valued at cost.",
- "Source: NY Institutional Cost Report 2024 as filed, Exhibit 49 line 123 ÷ operating expenses.")
+ "Source: NY Institutional Cost Report 2024 (audited), Exhibit 49 line 123 ÷ operating expenses.")
 
 c4=chart(m4,["denied_pct","pending_pct","incomplete_pct"],lambda r:pct(r["not_approved_pct"]),100,lambda v:f"{v:.0f}%",VW=120,
  extra_fn=lambda r:f'of {kround(r["applications"])}',ref=10.0,ref_label="Benchmark: 10%")
 p3=page(2,1,Q[1], M[1]+" 2024. Benchmark 10% or fewer. Grey figure: applications.</p><p class=\"sub why\">"+W1+"",
  tiles(1,"notapp",pct),LEG+seglegend(["Denied","Pending","Incomplete"]),c4,
  "Not shown: NYC Health + Hospitals; hospitals that reported nothing denied, pending or incomplete ("+", ".join(nodata4)+"); and those not in the 2024 filing ("+", ".join(x for x in d["miss4"] if "H+H" not in x)+"). Pending and incomplete counted at year end.",
- "Source: NY Institutional Cost Report 2024 as filed, Exhibit 50.")
+ "Source: NY Institutional Cost Report 2024 (audited), Exhibit 50.")
 
 c5=dchart(m5,"fair_share_musd",-300,200,100,avail=470)
 p4=page(5,4,Q[4], M[4]+" 2023. Benchmark $0.</p><p class=\"sub why\">"+W4+"",

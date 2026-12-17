@@ -1,8 +1,8 @@
 # How NYC hospitals can prevent medical debt
 
 > **Draft for discussion, not for distribution.** This is a working mockup of a by-hospital
-> dashboard. The 2024 cost report figures are as filed by hospitals and have not yet been
-> audited by the NYS Department of Health. Numbers and wording will change.
+> dashboard. The 2024 cost report figures are the audited versions, loaded December 17, 2026.
+> Numbers and wording will change.
 
 **Live pages:** [Charts](https://nychealthsystems.github.io/nyc-hospital-medical-debt/charts.html) · [Notes](https://nychealthsystems.github.io/nyc-hospital-medical-debt/notes.html) (data sources, strengths,
 limits and better data for each question) · [Printable version](https://nychealthsystems.github.io/nyc-hospital-medical-debt/)
@@ -51,6 +51,7 @@ sql/                        The queries that pulled the source data
 docs/
   METHODS.md                Definitions, formulas, inclusion rules and caveats for each question
   DATA_DICTIONARY.md        Every column in every file
+  AUDIT_CHANGES.md          What changed when the 2024 cost reports switched to the audited versions
 ```
 
 ## Datawrapper charts
@@ -77,7 +78,7 @@ Cost Reports and SPARCS) and update those three files.
 
 ## Sources
 
-- **NY Institutional Cost Reports (ICR), 2024**, as filed and not yet audited: Exhibit 49 (cost
+- **NY Institutional Cost Reports (ICR), 2024**, audited: Exhibit 49 (cost
   of charity care), Exhibit 50 (Patient Financial Aid Report), operating expenses
   and bed counts. 2022 audited values are kept in `data/` for comparison.
 - **SPARCS 2024** inpatient discharges in the five boroughs, by primary payer.
