@@ -85,7 +85,7 @@ body{margin:0;background:#e9edf2;font:16px/1.55 Inter,"Helvetica Neue",Arial,san
 .tabs{display:flex;flex-wrap:wrap;gap:6px;flex:1}
 .tabs a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:3px 10px}
 .tabs a.on{background:#fff;color:var(--navy);border-color:#fff}
-.printbtn{font:600 13px Inter,Arial,sans-serif;background:#fff;color:var(--navy);border:0;border-radius:6px;padding:5px 14px;cursor:pointer}
+.printbtn{font:600 13px Inter,Arial,sans-serif;background:#fff;color:var(--navy);border:0;border-radius:6px;padding:5px 14px;cursor:pointer;text-decoration:none;display:inline-block}
 main{max-width:800px;margin:0 auto;padding:16px}
 .page{background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(15,42,74,.10);padding:22px;margin:0 0 16px}
 .pband{display:none}
@@ -159,7 +159,6 @@ SITE_JS = r'''
  }
  window.addEventListener('hashchange',function(){show(location.hash.slice(1),true);});
  show(location.hash.slice(1),false);
- document.getElementById('printall').addEventListener('click',function(){window.print();});
  window.addEventListener('message',function(e){var h=e.data&&e.data['datawrapper-height']; if(h===void 0) return;
   var fs=document.querySelectorAll('iframe'); for(var k in h) for(var i=0;i<fs.length;i++) if(fs[i].contentWindow===e.source) fs[i].style.height=h[k]+'px';});
 })();
@@ -171,7 +170,7 @@ site = f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>{SITE_CSS}</style></head><body>
 <header class="top"><span class="ttl">{TITLE}</span><nav class="tabs" aria-label="Dashboard tabs">{nav}</nav>
-<button class="printbtn" id="printall" type="button">Print</button></header>
+<a class="printbtn" id="printall" href="printable.html" title="Letter-size version, one page per metric, with hospital highlight">Print</a></header>
 <main>
 {"".join(panels)}
 </main>
