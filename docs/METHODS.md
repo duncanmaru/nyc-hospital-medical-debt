@@ -2,7 +2,7 @@
 
 How each of the four measures is defined, which hospitals are in it, and what to keep in mind
 when reading it. Code references point to `build/build3.py`. For a short, plain-language version
-with each measure's strengths, limits and better data, see the [Notes tab](https://nychealthsystems.github.io/nyc-hospital-medical-debt/notes.html).
+with each measure's strengths, limits and better data, see the [Notes tab](https://nychealthsystems.github.io/nyc-hospital-medical-debt/#notes).
 
 ## Hospitals and groups
 
@@ -23,8 +23,8 @@ with each measure's strengths, limits and better data, see the [Notes tab](https
   They are left out of question 3 only, as in the published PSI method.
 - **Benchmarks.** Each chart marks a proposed benchmark with a dashed line: 10% or fewer (question 1),
   5% (question 2), 1.0 (question 3) and $0 (question 4). These are simple estimates for
-  discussion, not standards. Best performers are on top in every chart. The lead-in page of the
-  printable version shows each group's median hospital against the benchmark.
+  discussion, not standards. Best performers are on top in every chart. The Summary tab shows
+  each group's median hospital against the benchmark.
 
 ## 1. Denying or stalling financial assistance? (2024)
 

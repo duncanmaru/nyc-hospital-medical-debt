@@ -1,11 +1,11 @@
-# How NYC hospitals can prevent medical debt
+# Medical Debt Prevention Dashboard Draft
 
 > **Draft for discussion, not for distribution.** This is a working mockup of a by-hospital
 > dashboard. The 2024 cost report figures are the audited versions, loaded December 17, 2026.
 > Numbers and wording will change.
 
-**Live pages:** [Charts](https://nychealthsystems.github.io/nyc-hospital-medical-debt/charts.html) · [Notes](https://nychealthsystems.github.io/nyc-hospital-medical-debt/notes.html) (data sources, strengths,
-limits and better data for each question) · [Printable version](https://nychealthsystems.github.io/nyc-hospital-medical-debt/)
+**Live dashboard:** [https://nychealthsystems.github.io/nyc-hospital-medical-debt/](https://nychealthsystems.github.io/nyc-hospital-medical-debt/): a Summary tab, one tab per question, and a [Notes tab](https://nychealthsystems.github.io/nyc-hospital-medical-debt/#notes)
+(data sources, strengths, limits and better data for each question). The Print button prints every tab.
 
 **Why now:** Over 750,000 New Yorkers, about 1 in 8 adults, carry medical debt (NYC Health Department). Under H.R. 1,
 nearly 1 million New Yorkers are expected to lose Medicaid or Essential Plan coverage (NYS Comptroller,
@@ -38,15 +38,16 @@ discussion, not standards. Hospitals are colored in three groups, using the DOHM
 ## What's in this repository
 
 ```
-index.html                  The dashboard as one printable page (5 pages: lead-in + one per question)
-charts.html                 One web page that embeds the four published Datawrapper charts
-methods.html                Old link, forwards to notes.html
-notes.html                  Notes tab: what each question measures, its data source, strengths, limits and better data
+index.html                  The dashboard: Summary, one tab per question (embedded Datawrapper chart), Notes; Print prints all tabs
+printable.html              The earlier one-file printable mockup (lead-in + one letter page per question, SVG charts)
+charts.html, notes.html,    Old links; they forward to the matching tab of index.html
+  methods.html
 data/                       One tidy file per question, plus hospital groups and raw cost report values.
                             File numbers follow the first draft's order (1 = PSI, 3 = financial assistance).
 datawrapper/                The exact files behind the four Datawrapper charts, and the chart specs
   CHARTS.md                 Titles, descriptions, notes, sources and colors for each chart
-build/                      Python that turns the query results into data/, datawrapper/ and index.html
+build/                      Python that turns the query results into data/, datawrapper/, index.html and printable.html
+  site.py, notes_body.html  The dashboard layout and the Notes tab text (edit notes_body.html to change the Notes tab)
 sql/                        The queries that pulled the source data
 docs/
   METHODS.md                Definitions, formulas, inclusion rules and caveats for each question
@@ -57,7 +58,8 @@ docs/
 ## Datawrapper charts
 
 Four charts, one per question, built in Datawrapper from the files in `datawrapper/`. All four are
-published, and [`charts.html`](https://nychealthsystems.github.io/nyc-hospital-medical-debt/charts.html) embeds them on one page, served by GitHub Pages. Each page of `index.html` also links to its interactive chart.
+published, and each question tab of [`index.html`](https://nychealthsystems.github.io/nyc-hospital-medical-debt/) embeds one, served by GitHub Pages. When printing,
+each tab shows Datawrapper's static image of the chart (`https://datawrapper.dwcdn.net/<id>/full.png`) instead.
 See [`datawrapper/CHARTS.md`](datawrapper/CHARTS.md) for every
 setting, so the charts can be rebuilt or restyled the same way.
 
@@ -67,7 +69,7 @@ Python 3, standard library only.
 
 ```
 python build/build3.py            # data/*.csv and build/chart_data3.json
-python build/page3.py             # index.html
+python build/page3.py             # index.html (dashboard), printable.html, and the old-link forwards
 python build/datawrapper_csvs.py  # datawrapper/chart*.csv
 ```
 
@@ -94,4 +96,4 @@ Cost Reports and SPARCS) and update those three files.
 - Audited 2024 figures, and proof that hospitals fill in the cost report the same way.
 
 See [`docs/METHODS.md`](docs/METHODS.md) for the caveats on each question, and the
-[Notes tab](https://nychealthsystems.github.io/nyc-hospital-medical-debt/notes.html) for new or better data that could fill these gaps.
+[Notes tab](https://nychealthsystems.github.io/nyc-hospital-medical-debt/#notes) for new or better data that could fill these gaps.

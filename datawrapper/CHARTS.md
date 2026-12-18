@@ -11,9 +11,10 @@ publicly. Each chart carries the note "Draft for discussion, not for distributio
 | 3 | Treating their share of patients who can't pay? | https://datawrapper.dwcdn.net/Sthr9/7/ |
 | 4 | Providing care worth at least their tax break? | https://datawrapper.dwcdn.net/reeIS/8/ |
 
-[`../charts.html`](../charts.html) embeds all four on one page. When a chart is republished,
+Each question tab of [`../index.html`](../index.html) embeds one chart. When a chart is republished,
 Datawrapper may bump the version number in its link (`/1/`, `/2/`, ...); copy the newest link from
-its Publish step into `charts.html` and `build/page3.py`.
+its Publish step into the `DW` dictionary in `build/page3.py` and rebuild. The Print button uses each
+chart's static image (`full.png`), which always shows the latest published version.
 
 ## Shared settings
 
