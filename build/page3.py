@@ -18,15 +18,21 @@ def pct(v):
     if v==0: return "0%"
     if v<0.5: return "<1%"
     return f"{hu(v)}%"
+def sig2(v):
+    """Round to at most 2 significant figures, half away from zero (1,641 -> 1,600; 677 -> 680)."""
+    a=Decimal(str(abs(v)))
+    if a<100: return float(Decimal(str(v)).quantize(Decimal(1),rounding=ROUND_HALF_UP))
+    e=a.adjusted()-1
+    return float(Decimal(str(v)).scaleb(-e).quantize(Decimal(1),rounding=ROUND_HALF_UP).scaleb(e))
 def kround(n):
-    if n<1000: return f"{n:,}"
-    if n<10000: return f"{n:,}"
+    n=sig2(n)
+    if n<10000: return f"{n:,.0f}"
     if n<1_000_000: return f"{n/1000:.0f}K"
     return f"{n/1e6:.1f}M"
 def usd(v): return f"${v:.2f}"
 def dm(v):
     sg="+" if v>=0 else "−"; a=abs(v)
-    return f"{sg}<$1M" if 0<a<0.5 else f"{sg}${hu(a)}M"
+    return f"{sg}<$1M" if 0<a<0.5 else f"{sg}${sig2(a):.0f}M"
 def big(v): return f"${v/1e9:.1f}B" if v>=1e9 else f"${v/1e6:.0f}M"
 
 def chart(rows, segs, label_fn, maxv, tickfmt, ref=None, ref_label="", VW=70, extra_fn=None, ticks=5, avail=540):
@@ -171,7 +177,7 @@ steps=[
  (1,Q[1],M[1],f'{k3} of {n3} hospitals fall short',minibars(1,"notapp",pct,30)),
  (2,Q[2],M[2],f'{k2} of {n2} hospitals fall short; all {sum(1 for r in m2 if r["g"]=="hh")} public hospitals meet it',minibars(2,"unins",pct,14)),
  (3,Q[3],M[3],f'{k1} of {n1} general hospitals fall short',minibars(3,"psi",lambda v:hu(v,1),2.0)),
- (4,Q[4],M[4],f'{k4} of {n4} nonprofits fall short, ${hu(-S["lown_deficit_total"])}M combined',minilown()),
+ (4,Q[4],M[4],f'{k4} of {n4} nonprofits fall short, ${sig2(-S["lown_deficit_total"]):.0f}M combined',minilown()),
 ]
 cards=[]
 for i,(n,q,m,h,svg) in enumerate(steps):

@@ -30,7 +30,7 @@ TABS = [
   "Emergency room and clinic visits. It counts overnight stays only.",
   "Sources: SPARCS 2024 inpatient discharges; NY Institutional Cost Reports 2024, audited (beds)."),
  ("taxbreak", "Tax break", 4,
-  f"{k4} of {n4} nonprofits provide less care than their tax break is worth, ${hu(-S['lown_deficit_total'])}M combined",
+  f"{k4} of {n4} nonprofits provide less care than their tax break is worth, ${sig2(-S['lown_deficit_total']):.0f}M combined",
   W4,
   "Lown's figures are for 2023, and the tax break is an estimate.",
   "Source: Lown Institute, Fair Share Spending 2026 (2023 data), as published."),
